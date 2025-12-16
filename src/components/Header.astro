@@ -1,0 +1,91 @@
+---
+
+---
+
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <nav
+    class="mx-auto w-full max-w-screen-xl px-4 py-4 flex items-center justify-between"
+  >
+    <!-- Logo -->
+    <a href="/" class="block">
+      <img src="/Logo Azul.png" alt="Dr Call" class="h-20 w-auto" />
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-8 font-medium text-gray-700">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <a href="/medico" class="hover:text-primary transition-colors">Médicos</a>
+      <a href="/paciente" class="hover:text-primary transition-colors"
+        >Pacientes</a
+      >
+      <a href="/faq" class="hover:text-primary transition-colors">FAQ</a>
+      <a href="/contacto" class="hover:text-primary transition-colors"
+        >Contacto</a
+      >
+    </div>
+
+    <!-- Mobile Menu -->
+    <details class="md:hidden group relative">
+      <summary class="cursor-pointer select-none list-none text-primary p-2">
+        <!-- Hamburger Icon -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="w-8 h-8 group-open:hidden"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        </svg>
+        <!-- Close Icon -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="w-8 h-8 hidden group-open:block"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </summary>
+
+      <div
+        class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 flex flex-col z-50"
+      >
+        <a
+          href="/"
+          class="px-4 py-2 hover:bg-gray-50 text-gray-700 hover:text-primary"
+          >Home</a
+        >
+        <a
+          href="/medico"
+          class="px-4 py-2 hover:bg-gray-50 text-gray-700 hover:text-primary"
+          >Médicos</a
+        >
+        <a
+          href="/paciente"
+          class="px-4 py-2 hover:bg-gray-50 text-gray-700 hover:text-primary"
+          >Pacientes</a
+        >
+        <a
+          href="/faq"
+          class="px-4 py-2 hover:bg-gray-50 text-gray-700 hover:text-primary"
+          >FAQ</a
+        >
+        <a
+          href="/contacto"
+          class="px-4 py-2 hover:bg-gray-50 text-gray-700 hover:text-primary"
+          >Contacto</a
+        >
+      </div>
+    </details>
+  </nav>
+</header>
