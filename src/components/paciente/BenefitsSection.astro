@@ -1,0 +1,42 @@
+---
+import BenefitCard from "../shared/BenefitCard.astro";
+---
+
+<section class="py-20 bg-gray-50">
+  <div class="mx-auto w-full max-w-screen-xl px-4">
+    <h2
+      class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 relative inline-block left-1/2 transform -translate-x-1/2"
+    >
+      BENEFICIOS
+      <span
+        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-accent rounded-full"
+      ></span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      <BenefitCard
+        icon="💬"
+        title="Consultas con tus médicos de confianza"
+        description="Realizá consultas médicas con tus médicos de confianza cuando lo precises."
+      />
+
+      <BenefitCard
+        icon="🏠"
+        title="Evitá traslados y esperas"
+        description="Evitá traslados, contagios en salas de guardia y horas de espera en consultorios."
+      />
+
+      <BenefitCard
+        icon="📱"
+        title="Solo necesitás tu móvil"
+        description="Solo necesitás tu teléfono móvil y una conexión a Internet para ver a tu médico de confianza."
+      />
+
+      <BenefitCard
+        icon="📋"
+        title="Recetas al instante"
+        description="Recibí recetas y órdenes de estudio al instante."
+      />
+    </div>
+  </div>
+</section>

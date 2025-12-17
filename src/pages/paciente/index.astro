@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Hero from "../../components/paciente/Hero.astro";
+import WhatIsSection from "../../components/paciente/WhatIsSection.astro";
+import BenefitsSection from "../../components/paciente/BenefitsSection.astro";
+import HowItWorksSection from "../../components/paciente/HowItWorksSection.astro";
+import GuaranteesSection from "../../components/paciente/GuaranteesSection.astro";
+import TestimonialsSection from "../../components/paciente/TestimonialsSection.astro";
+---
+
+<Layout title="Dr Call para Pacientes - Consultá a tu médico de confianza">
+  <Header />
+
+  <main>
+    <Hero />
+    <WhatIsSection />
+    <BenefitsSection />
+    <HowItWorksSection />
+    <GuaranteesSection />
+    <TestimonialsSection />
+  </main>
+
+  <Footer />
+</Layout>
