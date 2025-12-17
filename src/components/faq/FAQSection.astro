@@ -1,0 +1,211 @@
+---
+import AccordionItem from "../shared/AccordionItem.astro";
+
+// FAQs organizadas por categorías
+const funcionamientoFAQs = [
+  {
+    question: "¿Cómo se usa la aplicación?",
+    answer:
+      "Dr Call es muy fácil de usar. Solo necesitás descargar la app, registrarte indicando si sos médico o paciente, y seguir los pasos que te indica la aplicación para comenzar a usarla.",
+  },
+  {
+    question: "¿Dónde la descargo?",
+    answer:
+      "Podés descargar Dr Call desde Google Play Store para Android o desde App Store para iOS. Buscá 'Dr Call' en tu tienda de aplicaciones.",
+  },
+  {
+    question: "¿La descarga es gratuita?",
+    answer:
+      "Sí, la descarga de la aplicación Dr Call es completamente gratuita.",
+  },
+  {
+    question: "¿Puedo usarla en cualquier lugar del país?",
+    answer:
+      "Sí, Dr Call está disponible en todo el territorio argentino. Solo necesitás conexión a internet.",
+  },
+  {
+    question: "¿Se me realiza algún cargo por el uso?",
+    answer:
+      "El uso de la aplicación es gratuito. Los costos están asociados únicamente a las consultas médicas que realices, cuyos honorarios son definidos por cada profesional.",
+  },
+  {
+    question: "¿Cuáles son las ventajas de Dr Call?",
+    answer:
+      "Dr Call te permite consultar a tu médico de confianza desde casa, evitando traslados y esperas. Recibís atención personalizada, recetas digitales al instante, y todo en un marco seguro y legal.",
+  },
+  {
+    question: "¿Cuánto sale la consulta?",
+    answer:
+      "El precio de cada consulta es definido por el médico. Podés consultarlo directamente con tu profesional antes de realizar la consulta.",
+  },
+  {
+    question: "¿Cómo la puedo pagar?",
+    answer:
+      "El pago se realiza a través de la aplicación utilizando tarjeta de crédito o débito de forma segura.",
+  },
+  {
+    question: "¿Obtengo una factura por el pago efectuado?",
+    answer:
+      "Sí, una vez realizado el pago recibirás un comprobante digital de la transacción.",
+  },
+  {
+    question: "¿Me cubre mi obra social?",
+    answer:
+      "Dr Call es un servicio privado de telemedicina. Te recomendamos consultar con tu obra social sobre la posibilidad de reintegro.",
+  },
+  {
+    question: "¿Sirve para cualquier tipo de consulta?",
+    answer:
+      "Dr Call es ideal para consultas de seguimiento, dudas médicas, renovación de recetas y atención no urgente. No está indicada para emergencias médicas.",
+  },
+  {
+    question: "¿Se puede utilizar para emergencias?",
+    answer:
+      "No. Dr Call NO debe utilizarse para emergencias médicas. En caso de emergencia, llamá al 107 o dirigite al centro de salud más cercano.",
+  },
+  {
+    question: "¿Puedo llamar a cualquier médico?",
+    answer:
+      "Podés consultar a cualquier médico que esté registrado en Dr Call y con quien compartas el código de contacto.",
+  },
+  {
+    question: "¿Puedo evaluar la calidad de atención?",
+    answer:
+      "Sí, la aplicación te permite calificar la atención recibida después de cada consulta.",
+  },
+  {
+    question:
+      "Si no estoy conforme con la consulta, ¿existe alguna forma de contacto en donde realizar mi descargo?",
+    answer:
+      'Sí, podés contactarte con nuestro equipo de soporte a través de la sección "Contacto" en la web o desde la app para reportar cualquier inconveniente.',
+  },
+  {
+    question: "¿Qué pasa si se corta la comunicación?",
+    answer:
+      "Si se interrumpe la conexión durante una consulta, podés volver a contactar al médico sin cargo adicional para continuar la consulta.",
+  },
+  {
+    question: "¿Qué pasa si no quedo conforme con la consulta?",
+    answer:
+      "Podés reportar tu experiencia a través del sistema de soporte. Evaluaremos cada caso de forma individual.",
+  },
+  {
+    question: "Una vez que abono, ¿Puedo hacer varias consultas?",
+    answer:
+      "Cada consulta se abona de forma individual. El médico definirá si tu caso requiere seguimiento y los costos asociados.",
+  },
+  {
+    question: "¿La respuesta es inmediata?",
+    answer:
+      "La disponibilidad depende del médico. Algunos profesionales ofrecen atención inmediata, otros trabajan con turnos programados.",
+  },
+  {
+    question: "¿Tengo un tiempo límite para la consulta?",
+    answer:
+      "El tiempo de consulta es definido por cada profesional según la complejidad del caso.",
+  },
+];
+
+const aplicacionFAQs = [
+  {
+    question: "¿Cómo nace la idea?",
+    answer:
+      "Dr Call nace de la necesidad de facilitar la comunicación entre médicos y pacientes, ofreciendo una plataforma segura y profesional para consultas post-atención.",
+  },
+  {
+    question: "¿Cómo se evalúa la calidad de atención?",
+    answer:
+      "La calidad se evalúa a través del sistema de calificaciones de los usuarios y el cumplimiento de los estándares profesionales por parte de los médicos.",
+  },
+];
+
+const legalesFAQs = [
+  {
+    question: "¿Cómo se maneja la privacidad/confidencialidad médico-paciente?",
+    answer:
+      "Dr Call cumple con todas las normativas de confidencialidad médica. Toda la información está encriptada y protegida según la Ley de Protección de Datos Personales.",
+  },
+  {
+    question: "Responsabilidad del profesional",
+    answer:
+      "Cada médico es responsable de su práctica profesional. Dr Call verifica la matriculación pero no interfiere en la relación médico-paciente.",
+  },
+  {
+    question: "¿Cómo actúan con enfermedades complejas?",
+    answer:
+      "Para enfermedades complejas, el médico evaluará si la telemedicina es apropiada o si requiere atención presencial.",
+  },
+  {
+    question: "¿El sistema sirve para emergencias?",
+    answer:
+      "No. Dr Call NO está diseñado para emergencias médicas. Ante una emergencia, llamá al 107 o acudí al centro de salud más cercano.",
+  },
+  {
+    question:
+      "¿Cómo chequean la matriculación/habilitación de los profesionales?",
+    answer:
+      "Todos los médicos deben validar su matrícula profesional al registrarse. Verificamos la autenticidad con los registros oficiales correspondientes.",
+  },
+];
+---
+
+<section class="py-20 bg-gray-50">
+  <div class="mx-auto w-full max-w-screen-lg px-4">
+    <!-- Categoría 1: Funcionamiento -->
+    <div class="mb-16">
+      <h2
+        class="text-2xl lg:text-3xl font-bold text-primary mb-8 flex items-center gap-3"
+      >
+        <span class="w-1 h-8 bg-accent rounded-full inline-block flex-shrink-0"
+        ></span>
+        SOBRE EL FUNCIONAMIENTO
+      </h2>
+
+      <div class="space-y-6">
+        {
+          funcionamientoFAQs.map((faq) => (
+            <AccordionItem question={faq.question} answer={faq.answer} />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Categoría 2: Aplicación -->
+    <div class="mb-16">
+      <h2
+        class="text-2xl lg:text-3xl font-bold text-primary mb-8 flex items-center gap-3"
+      >
+        <span class="w-1 h-8 bg-accent rounded-full inline-block flex-shrink-0"
+        ></span>
+        SOBRE LA APLICACIÓN
+      </h2>
+
+      <div class="space-y-6">
+        {
+          aplicacionFAQs.map((faq) => (
+            <AccordionItem question={faq.question} answer={faq.answer} />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Categoría 3: Aspectos Legales -->
+    <div>
+      <h2
+        class="text-2xl lg:text-3xl font-bold text-primary mb-8 flex items-center gap-3"
+      >
+        <span class="w-1 h-8 bg-accent rounded-full inline-block flex-shrink-0"
+        ></span>
+        SOBRE ASPECTOS LEGALES
+      </h2>
+
+      <div class="space-y-6">
+        {
+          legalesFAQs.map((faq) => (
+            <AccordionItem question={faq.question} answer={faq.answer} />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

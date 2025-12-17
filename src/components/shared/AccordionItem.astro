@@ -1,0 +1,62 @@
+---
+export interface Props {
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+}
+
+const { question, answer, defaultOpen = false } = Astro.props;
+---
+
+<details
+  class="group rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition-all duration-300"
+  open={defaultOpen}
+>
+  <summary
+    class="cursor-pointer select-none p-6 font-semibold text-primary flex items-center justify-between gap-4 list-none"
+  >
+    <span>{question}</span>
+    <svg
+      class="w-6 h-6 text-accent flex-shrink-0 transition-transform duration-300 group-open:rotate-180"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      stroke-width="2"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"
+      ></path>
+    </svg>
+  </summary>
+
+  <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+    <p set:html={answer} />
+  </div>
+</details>
+
+<style>
+  /* Hide default marker */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::marker {
+    display: none;
+  }
+
+  /* Smooth animation for content */
+  details[open] summary ~ * {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
