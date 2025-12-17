@@ -1,0 +1,57 @@
+---
+import StepCard from "../shared/StepCard.astro";
+
+const steps = [
+  {
+    title: "DESCARGÁ LA APP",
+    description:
+      "Descargá e instalá la aplicación en tu télefono desde cualquier tienda virtual.",
+  },
+  {
+    title: "REGISTRATE",
+    description:
+      "Presioná el botón REGISTRARSE e indicá que sos médico. Luego ingresá tus datos completos en el formulario. Utilizando la opción del lector de DNI, no tendrás que completar los datos manualmente.",
+  },
+  {
+    title: "INGRESÁ AL MENÚ",
+    description:
+      "Completá tu perfil, consultá tu código de contacto, ponete online, establecé tus horarios de disponibilidad y chequeá tus pacientes.",
+  },
+  {
+    title: "PANTALLA PRINCIPAL",
+    description:
+      "En la pantalla principal encontrarás las 3 pestañas más importantes: Consultas pendientes, Registro de contactos y Control de balance.",
+  },
+  {
+    title: "COMPARTÍ TU CÓDIGO",
+    description:
+      "Empezá a usar Dr Call con tus pacientes, entregándoles tu código Dr Call.",
+  },
+];
+---
+
+<section class="py-20 bg-white">
+  <div class="mx-auto w-full max-w-screen-xl px-4">
+    <h2
+      class="text-3xl lg:text-4xl font-bold text-center text-primary mb-16 relative inline-block left-1/2 transform -translate-x-1/2"
+    >
+      CÓMO FUNCIONA
+      <span
+        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-accent rounded-full"
+      ></span>
+    </h2>
+
+    <div class="max-w-4xl mx-auto space-y-12">
+      {
+        steps.map((step, index) => (
+          <StepCard
+            stepNumber={index + 1}
+            title={step.title}
+            description={step.description}
+            alignment={index % 2 === 0 ? "left" : "right"}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

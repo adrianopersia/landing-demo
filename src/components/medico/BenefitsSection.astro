@@ -1,0 +1,36 @@
+---
+import BenefitCard from "../shared/BenefitCard.astro";
+---
+
+<section class="py-20 bg-gray-50">
+  <div class="mx-auto w-full max-w-screen-xl px-4">
+    <h2
+      class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 relative inline-block left-1/2 transform -translate-x-1/2"
+    >
+      BENEFICIOS
+      <span
+        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-accent rounded-full"
+      ></span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+      <BenefitCard
+        icon="💰"
+        title="Administrá tu tiempo y dinero"
+        description="Organizá tu agenda y turnero, habilitando tus horarios de atención así evitarás ser interrumpido. Además podrás decidir si cobrar o no la consulta y el monto de esta."
+      />
+
+      <BenefitCard
+        icon="🔒"
+        title="Separá tu vida personal de la profesional"
+        description="El contacto con el paciente, se hace mediante la app, no es necesario utilizar tu número personal para comunicarte con tus pacientes."
+      />
+
+      <BenefitCard
+        icon="⚖️"
+        title="Marco profesional y legal"
+        description="Atendé a tus pacientes online con marco profesional y legal. DR CALL es la única aplicación que cumple con todos los parámetros deontológicos, éticos, legales y de seguridad."
+      />
+    </div>
+  </div>
+</section>
