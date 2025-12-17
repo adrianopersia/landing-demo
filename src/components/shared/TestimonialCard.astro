@@ -1,0 +1,26 @@
+---
+export interface Props {
+  quote: string;
+  author: string;
+  role: string;
+}
+
+const { quote, author, role } = Astro.props;
+---
+
+<div
+  class="bg-gray-50 p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all"
+>
+  <div class="mb-4 text-accent">
+    <svg class="w-8 h-8 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M14.017 21L14.017 18C14.017 16.896 14.389 15.95 15.133 15.163C15.877 14.376 16.896 13.983 18.189 13.983C18.423 13.983 18.648 14.008 18.865 14.059C19.082 14.11 19.261 14.167 19.403 14.231C19.043 12.872 18.318 11.655 17.229 10.581C16.14 9.507 14.939 8.97 13.627 8.97L13 8.97L13 3L13.627 3C16.969 3 19.832 4.195 22.217 6.586C24.602 8.977 25.794 11.921 25.794 15.419L25.794 21L14.017 21ZM5.017 21L5.017 18C5.017 16.896 5.389 15.95 6.133 15.163C6.877 14.376 7.896 13.983 9.189 13.983C9.423 13.983 9.648 14.008 9.865 14.059C10.082 14.11 10.261 14.167 10.403 14.231C10.043 12.872 9.318 11.655 8.229 10.581C7.14 9.507 5.939 8.97 4.627 8.97L4 8.97L4 3L4.627 3C7.969 3 10.832 4.195 13.217 6.586C15.602 8.977 16.794 11.921 16.794 15.419L16.794 21L5.017 21Z"
+        transform="scale(0.8)"></path>
+    </svg>
+  </div>
+  <p class="text-gray-600 mb-6 italic leading-relaxed">"{quote}"</p>
+  <div class="flex flex-col">
+    <span class="font-bold text-primary">{author}</span>
+    <span class="text-sm text-gray-500 font-medium">{role}</span>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+---
+import FeatureCard from "../shared/FeatureCard.astro";
+---
+
+<section class="py-20 bg-gray-50">
+  <div class="mx-auto w-full max-w-screen-xl px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+      <!-- Soy Dr/Dra -->
+      <FeatureCard
+        title="Soy Dr/Dra"
+        subtitle="Tu Tiempo Vale"
+        description="DR CALL te ofrece la oportunidad única de poder administrar tus horarios de atención telefónica, de esta forma evitarás ser interrumpido y podrás realizar tus consultas médicas de manera oportuna."
+        features={[
+          "Administrá tus horarios",
+          "Evitá interrupciones",
+          "Generá ingresos extra",
+        ]}
+        linkHref="/medico"
+        borderColor="primary"
+      />
+
+      <!-- Soy Paciente -->
+      <FeatureCard
+        title="Soy Paciente"
+        subtitle="Tu Salud Conectada"
+        description="DR CALL te permite conectarte con tus médicos en un solo clic. Podrás consultarlos en la comodidad de tu hogar, evitando así movilizarte y las largas colas en las salas de espera."
+        features={[
+          "Consultas desde casa",
+          "Sin salas de espera",
+          "Seguimiento profesional",
+        ]}
+        linkHref="/paciente"
+        borderColor="accent"
+      />
+    </div>
+  </div>
+</section>
