@@ -1,0 +1,217 @@
+---
+
+---
+
+<section class="py-20 bg-gray-50">
+  <div class="mx-auto w-full max-w-2xl px-4">
+    <!-- Warning Alert -->
+    <div class="mb-8 bg-orange-50 border-l-4 border-orange-500 p-6 rounded-lg">
+      <div class="flex items-start">
+        <svg
+          class="w-6 h-6 text-orange-500 mr-3 flex-shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="text-orange-800 font-bold text-lg mb-2">Advertencia</h3>
+          <p class="text-orange-700 text-sm leading-relaxed">
+            Una vez que envíes esta solicitud, tu cuenta será eliminada de forma
+            permanente. Todos tus datos, mensajes e información serán borrados y
+            no podrán recuperarse.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
+      <form id="deleteAccountForm" class="space-y-6" action="#" method="POST">
+        <!-- Name and Email Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Name Field -->
+          <div>
+            <label
+              for="nombre"
+              class="block text-sm font-semibold text-gray-900 mb-2"
+            >
+              Nombre completo <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+              class="w-full px-4 py-3 border-2 border-primary rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              placeholder=""
+            />
+          </div>
+
+          <!-- Email Field -->
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-semibold text-gray-900 mb-2"
+            >
+              Email asociado a la cuenta <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 border-2 border-primary rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              placeholder=""
+            />
+          </div>
+        </div>
+
+        <!-- Motivo Field -->
+        <div>
+          <label
+            for="motivo"
+            class="block text-sm font-semibold text-gray-900 mb-2"
+          >
+            ¿Cuál es el motivo de tu baja?
+          </label>
+          <select
+            id="motivo"
+            name="motivo"
+            class="w-full px-4 py-3 border-2 border-primary rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-white"
+          >
+            <option value="">Selecciona un motivo</option>
+            <option value="no-uso">No uso la aplicación</option>
+            <option value="problemas-tecnicos">Problemas técnicos</option>
+            <option value="privacidad">Preocupaciones de privacidad</option>
+            <option value="otra-plataforma">Prefiero otra plataforma</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <!-- Detalles Field -->
+        <div>
+          <label
+            for="detalles"
+            class="block text-sm font-semibold text-gray-900 mb-2"
+          >
+            Por favor, danos más detalles:
+          </label>
+          <textarea
+            id="detalles"
+            name="detalles"
+            rows="4"
+            class="w-full px-4 py-3 border-2 border-primary rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+            placeholder="Opcional: ayúdanos a mejorar contándonos más sobre tu decisión"
+          ></textarea>
+        </div>
+
+        <!-- Confirmation Checkbox -->
+        <div class="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+          <label class="flex items-start cursor-pointer">
+            <input
+              type="checkbox"
+              id="confirmacion"
+              name="confirmacion"
+              required
+              class="w-5 h-5 text-red-600 border-gray-300 rounded focus:ring-red-500 mt-0.5 mr-3 flex-shrink-0"
+            />
+            <span class="text-sm text-gray-700 leading-relaxed">
+              Entiendo que esta acción es permanente y que todos mis datos serán
+              eliminados. <span class="text-red-600 font-semibold"
+                >Esta acción no se puede deshacer.</span
+              >
+            </span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+          <button
+            type="submit"
+            class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg"
+          >
+            Enviar Solicitud de Eliminación
+          </button>
+        </div>
+
+        <!-- Success Message (Hidden by default) -->
+        <div
+          id="successMessage"
+          class="hidden bg-green-50 border-l-4 border-green-500 p-4 rounded text-sm text-green-700"
+        >
+          <p class="font-semibold">¡Solicitud enviada exitosamente!</p>
+          <p>
+            Recibirás un email de confirmación. Tu cuenta será eliminada en un
+            plazo de 90 días.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Get form elements
+  const form = document.getElementById("deleteAccountForm") as HTMLFormElement;
+  const successMessage = document.getElementById("successMessage");
+  const confirmCheckbox = document.getElementById(
+    "confirmacion"
+  ) as HTMLInputElement;
+
+  // Handle form submission
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Verify checkbox is checked
+    if (!confirmCheckbox?.checked) {
+      alert(
+        "Debes confirmar que entiendes que esta acción es permanente antes de continuar."
+      );
+      return;
+    }
+
+    // Double confirmation dialog
+    const confirmed = confirm(
+      "¿Estás seguro/a de que deseas eliminar tu cuenta? Esta acción no se puede deshacer y todos tus datos serán eliminados permanentemente."
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    // For now, just show success message (replace with actual API call)
+    console.log("Form data:", new FormData(form));
+
+    // Show success message
+    if (successMessage) {
+      successMessage.classList.remove("hidden");
+      form.reset();
+
+      // Hide success message after 10 seconds
+      setTimeout(() => {
+        successMessage.classList.add("hidden");
+      }, 10000);
+    }
+  });
+
+  // Add visual feedback when checkbox is checked
+  confirmCheckbox?.addEventListener("change", (e) => {
+    const target = e.target as HTMLInputElement;
+    const parent = target.closest(".bg-gray-50");
+
+    if (target.checked && parent) {
+      parent.classList.remove("border-gray-200");
+      parent.classList.add("border-red-300", "bg-red-50");
+    } else if (parent) {
+      parent.classList.add("border-gray-200");
+      parent.classList.remove("border-red-300", "bg-red-50");
+    }
+  });
+</script>
