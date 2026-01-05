@@ -5,7 +5,7 @@
 <section class="py-20 bg-gray-50">
   <div class="mx-auto w-full max-w-2xl px-4">
     <div class="bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
-      <form id="contactForm" class="space-y-6" action="#" method="POST">
+      <form id="contactForm" class="space-y-6">
         <!-- Name and Email Row -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Name Field -->
@@ -222,24 +222,45 @@
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // For now, just show success message (replace with actual API call)
-    console.log("Form data:", new FormData(form));
+    // Disable button to prevent double submit
+    const submitBtn = form.querySelector(
+      'button[type="submit"]'
+    ) as HTMLButtonElement;
+    if (submitBtn) submitBtn.disabled = true;
 
-    // Show success message
-    if (successMessage) {
-      successMessage.classList.remove("hidden");
-      form.reset();
-      if (disclaimerDiv) {
-        disclaimerDiv.classList.add("hidden");
-      }
-      if (matriculaField) {
-        matriculaField.classList.add("hidden");
-      }
+    const formData = new FormData(form);
 
-      // Hide success message after 5 seconds
-      setTimeout(() => {
-        successMessage.classList.add("hidden");
-      }, 5000);
+    try {
+      const response = await fetch("/api/contacto", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        if (successMessage) {
+          successMessage.classList.remove("hidden");
+          successMessage.querySelector("p.font-semibold")!.textContent =
+            result.message;
+        }
+        form.reset();
+
+        // Reset UI states
+        if (disclaimerDiv) disclaimerDiv.classList.add("hidden");
+        if (matriculaField) matriculaField.classList.add("hidden");
+
+        setTimeout(() => {
+          if (successMessage) successMessage.classList.add("hidden");
+        }, 5000);
+      } else {
+        alert(result.message || "Error al enviar el mensaje");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Error de conexión al enviar el mensaje");
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 </script>
