@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { db, Contactos } from 'astro:db';
+import { emailService } from '../../services/EmailService';
 
 export const POST: APIRoute = async ({ request }) => {
   const data = await request.formData();
@@ -21,31 +22,33 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  try {
-    await db.insert(Contactos).values({
-      nombre,
-      email,
-      rol: role,
-      dni,
-      localidad,
-      matricula: role === 'profesional' ? matricula : null,
-      mensaje,
-      fecha: new Date(),
-    });
+  // 1. Guardar en Base de Datos
+  await db.insert(Contactos).values({
+    nombre,
+    email,
+    rol: role,
+    dni,
+    localidad,
+    matricula: role === 'profesional' ? matricula : null,
+    mensaje,
+    fecha: new Date(),
+  });
 
-    return new Response(
-      JSON.stringify({
-        message: '¡Mensaje enviado exitosamente!'
-      }),
-      { status: 200 }
-    );
-  } catch (error) {
-    console.error('Error al guardar contacto:', error);
-    return new Response(
-      JSON.stringify({
-        message: 'Hubo un error al procesar tu solicitud. Por favor intenta nuevamente.'
-      }),
-      { status: 500 }
-    );
-  }
+  // 2. Enviar correo via AWS SES (usando el servicio)
+  await emailService.sendContactEmail({
+    nombre,
+    email,
+    role,
+    dni,
+    localidad,
+    matricula,
+    mensaje
+  });
+
+  return new Response(
+    JSON.stringify({
+      message: '¡Mensaje enviado exitosamente!'
+    }),
+    { status: 200 }
+  );
 };
