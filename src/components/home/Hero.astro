@@ -1,63 +1,180 @@
 ---
-
+import backgroundHero from "../../assets/hero/Background hero.png";
+import mensaje1 from "../../assets/hero/mensaje1 hero.png";
+import mensaje2 from "../../assets/hero/mensaje 2 hero.png";
+import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
 ---
 
-<section
-  class="bg-gradient-to-br from-primary to-[#002a45] text-white py-20 lg:py-32 relative overflow-hidden"
->
-  <div
-    class="mx-auto w-full max-w-screen-xl px-4 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 relative z-10"
-  >
-    <!-- Text Content -->
-    <div class="flex-1 text-center lg:text-left">
-      <h1
-        class="text-4xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight"
-      >
-        TU MÉDICO <span class="text-accent">MÁS CERCA</span>
-      </h1>
-      <p
-        class="text-lg lg:text-xl text-gray-200 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
-      >
-        La app de post consulta médica online que conecta médicos con sus
-        pacientes de manera segura, directa y confiable.
-      </p>
-      <div
-        class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-      >
-        <a
-          href="#"
-          class="js-download-app bg-accent text-primary font-bold py-3 px-8 rounded-full hover:bg-white hover:scale-105 transition-all shadow-lg text-center"
-        >
-          Descargá la App
-        </a>
-        <a
-          href="#sobre-dr-call"
-          class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white/10 transition-colors text-center"
-        >
-          Conocer más
-        </a>
+<!-- Wrapper: extra height provides scroll distance while hero stays pinned -->
+<div class="hero-wrapper" style="height: 250vh;">
+  <section class="hero-section sticky top-0 w-full h-screen overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src={backgroundHero.src}
+        alt="Hero Background"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <!-- Top Gradient Overlay -->
+    <div class="gradient-overlay absolute top-0 left-0 right-0 z-10"></div>
+
+    <!-- Content Container -->
+    <div class="relative z-20 w-full h-full flex flex-col">
+      <!-- Header Content -->
+      <div class="flex-1 flex flex-col items-center justify-start pt-6 px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl">
+          <h1 class="hero-title text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4">
+            La <strong class="font-bold">evolución</strong> de la<br />comunicación en <strong class="font-bold">salud!</strong>
+          </h1>
+
+          <p class="hero-subtitle text-white text-sm sm:text-base md:text-lg mb-8 max-w-4xl mx-auto font-light leading-relaxed">
+            La plataforma <strong class="font-semibold">post consulta</strong> que conecta profesionales y pacientes de manera <strong class="font-semibold">segura, directa y confiable.</strong>
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-row gap-4 justify-center items-center mb-40">
+            <a
+              href="#"
+              class="js-download-app inline-block bg-accent text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-accent/90 transition-all shadow-lg text-center text-sm"
+            >
+              Descarga la app
+            </a>
+            <a
+              href="#"
+              class="inline-block bg-white text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-white/90 transition-all shadow-lg text-center text-sm"
+            >
+              Conocé más
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Container - Scroll Animated -->
+      <div class="messages-container relative px-4 pb-20 max-w-2xl">
+        <!-- Message 1 - Left aligned -->
+        <div class="message-bubble flex justify-start" data-bubble="0">
+          <img src={mensaje1.src} alt="Mensaje 1" class="max-w-[280px] drop-shadow-lg" />
+        </div>
+
+        <!-- Message 2 - Right aligned -->
+        <div class="message-bubble flex justify-end" data-bubble="1">
+          <img src={mensaje2.src} alt="Mensaje 2" class="max-w-[280px] drop-shadow-lg" />
+        </div>
+
+        <!-- Message 3 - Left aligned -->
+        <div class="message-bubble flex justify-start relative" data-bubble="2">
+          <img src={mensaje3.src} alt="Mensaje 3" class="max-w-[280px] drop-shadow-lg" />
+        </div>
       </div>
     </div>
 
-    <!-- Image/Visual -->
-    <div class="flex-1 flex justify-center lg:justify-end">
-      <div class="bg-white/10 backdrop-blur-sm p-8 rounded-full shadow-2xl">
-        <img
-          src="/Iso Blanco.png"
-          alt="Dr Call Logo"
-          class="w-48 h-48 lg:w-64 lg:h-64 object-contain animate-fade-in"
-        />
-      </div>
-    </div>
-  </div>
+    <!-- Gradient Fade to Background Color -->
+    <div
+      class="absolute bottom-0 left-0 right-0 h-96 z-30 pointer-events-none"
+      style="background: linear-gradient(to bottom, transparent 0%, rgba(235, 235, 235, 0.4) 30%, rgba(235, 235, 235, 0.9) 60%, #EBEBEB 100%);"
+    ></div>
+  </section>
+</div>
 
-  <!-- Decorative Background Element -->
-  <div
-    class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
-  >
-  </div>
-  <div
-    class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-accent/5 rounded-full blur-3xl"
-  >
-  </div>
-</section>
+<style>
+  .gradient-overlay {
+    height: 35vh;
+    background: linear-gradient(
+      rgba(0, 74, 105, 0.7) 17%,
+      rgba(0, 112, 124, 0.7) 42%,
+      rgba(0, 176, 157, 0.7) 72%,
+      rgba(0, 229, 192, 0.5) 90%,
+      rgba(0, 229, 192, 0) 100%
+    );
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .messages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .message-bubble {
+    will-change: transform, opacity, filter;
+  }
+</style>
+
+<script>
+  function lerp(a: number, b: number, t: number): number {
+    return a + (b - a) * t;
+  }
+
+  function applyStyles(el: HTMLElement, opacity: number, y: number, blur: number) {
+    el.style.opacity = opacity.toString();
+    el.style.transform = `translateY(${y}px)`;
+    el.style.filter = blur > 0.1 ? `blur(${blur}px)` : 'none';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrapper = document.querySelector<HTMLElement>('.hero-wrapper');
+    const bubbles = document.querySelectorAll<HTMLElement>('[data-bubble]');
+
+    if (!wrapper || bubbles.length < 3) return;
+
+    const b1 = bubbles[0];
+    const b2 = bubbles[1];
+    const b3 = bubbles[2];
+
+    function update() {
+      const rect = wrapper!.getBoundingClientRect();
+      const scrollable = wrapper!.offsetHeight - window.innerHeight;
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+      if (progress <= 0.5) {
+        const t = progress / 0.5;
+
+        applyStyles(b1,
+          lerp(1, 0, t),
+          lerp(0, -120, t),
+          lerp(0, 8, t)
+        );
+        applyStyles(b2,
+          lerp(0.55, 1, t),
+          lerp(12, -60, t),
+          lerp(3, 0, t)
+        );
+        applyStyles(b3,
+          lerp(0.2, 0.2, t),
+          lerp(24, 0, t),
+          8
+        );
+      } else {
+        const t = (progress - 0.5) / 0.5;
+
+        applyStyles(b1, 0, -120, 8);
+        applyStyles(b2,
+          lerp(1, 0, t),
+          lerp(-60, -180, t),
+          lerp(0, 8, t)
+        );
+        applyStyles(b3,
+          lerp(0.2, 1, t),
+          lerp(0, -60, t),
+          lerp(8, 0, t)
+        );
+      }
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    update();
+  });
+</script>
