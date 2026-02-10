@@ -148,29 +148,47 @@ export function initHeroChatScroll() {
 }
 
 /* ─────────────────────────────────────────────
-   2. "¿Qué es Dr Call?" – Block entrances
-   Selector: #home-what-is  [data-entrance="left|right|up|down"]
+   2. "¿Qué es Dr Call?" – Card entrances + Mini chat scroll
+   Selector: #home-what-is
+     [data-entrance="left|right|up"]          → 3 cards con entradas direccionales
+     [data-what-is-chat-stack]                → mini chat stack
+     [data-what-is-bubble="1|2"]              → burbujas del mini chat
    ───────────────────────────────────────────── */
+
+/* ── Constantes mini chat ── */
+const WHAT_IS_OP2 = 0.35;      // opacity inicial bubble 2
+const WHAT_IS_BLUR2 = 6;       // blur inicial bubble 2 (px)
+const WHAT_IS_Y2 = 16;         // translateY inicial bubble 2
+const WHAT_IS_SHIFT_OUT = -80; // cuánto sube bubble1 al salir
+const WHAT_IS_SCROLL_END = 500; // distancia de scroll del mini chat
+
 export function initBlock2Entrances() {
   const section = document.querySelector<HTMLElement>("#home-what-is");
   if (!section) return;
 
-  const items = section.querySelectorAll<HTMLElement>("[data-entrance]");
-  if (!items.length) return;
+  const cards = section.querySelectorAll<HTMLElement>("[data-entrance]");
+  const chatStack = section.querySelector<HTMLElement>("[data-what-is-chat-stack]");
+  const b1 = section.querySelector<HTMLElement>('[data-what-is-bubble="1"]');
+  const b2 = section.querySelector<HTMLElement>('[data-what-is-bubble="2"]');
 
+  /* ── Accesibilidad: sin movimiento ── */
   if (prefersReducedMotion()) {
-    items.forEach((el) => gsap.set(el, { opacity: 1, x: 0, y: 0 }));
+    cards.forEach((el) => gsap.set(el, { opacity: 1, x: 0, y: 0 }));
+    if (b1 && b2) {
+      gsap.set(b1, { opacity: 1, y: 0, filter: "none" });
+      gsap.set(b2, { opacity: WHAT_IS_OP2, y: WHAT_IS_Y2, filter: `blur(${WHAT_IS_BLUR2}px)` });
+    }
     return;
   }
 
+  /* ── 1. Animación de entrada de cards (NO scrub, solo once) ── */
   const dirMap: Record<string, { x: number; y: number }> = {
-    left: { x: -80, y: 0 },
-    right: { x: 80, y: 0 },
-    up: { x: 0, y: -60 },
-    down: { x: 0, y: 60 },
+    left: { x: -40, y: 0 },
+    right: { x: 40, y: 0 },
+    up: { x: 0, y: 40 },
   };
 
-  items.forEach((el) => {
+  cards.forEach((el, i) => {
     const dir = el.dataset.entrance ?? "up";
     const offset = dirMap[dir] ?? dirMap.up;
 
@@ -180,15 +198,69 @@ export function initBlock2Entrances() {
       opacity: 1,
       x: 0,
       y: 0,
-      duration: 0.8,
+      duration: 0.7,
+      delay: i * 0.15,  // stagger entre cards
       ease: "power3.out",
       scrollTrigger: {
-        trigger: el,
-        start: "top 85%",
+        trigger: section,
+        start: "top 70%",
         toggleActions: "play none none none",
       },
     });
   });
+
+  /* ── 2. Mini chat con 2 burbujas (scrub local) ── */
+  if (!chatStack || !b1 || !b2) return;
+
+  // Estado inicial
+  gsap.set(b1, { opacity: 1, y: 0, filter: "blur(0px)" });
+  gsap.set(b2, { opacity: WHAT_IS_OP2, y: WHAT_IS_Y2, filter: `blur(${WHAT_IS_BLUR2}px)` });
+
+  const miniChatTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: chatStack,
+      start: "top 80%",
+      end: `+=${WHAT_IS_SCROLL_END}`,
+      scrub: 0.8,
+    },
+  });
+
+  // b1 sale hacia arriba + blur
+  miniChatTl.to(
+    b1,
+    {
+      opacity: 0,
+      y: WHAT_IS_SHIFT_OUT,
+      filter: `blur(${WHAT_IS_BLUR2}px)`,
+      ease: "power2.in",
+      duration: 1,
+    },
+    0
+  );
+
+  // b2 se vuelve nítida
+  miniChatTl.to(
+    b2,
+    {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      ease: "power2.out",
+      duration: 1,
+    },
+    0
+  );
+
+  // chatStack sube un poco
+  miniChatTl.to(
+    chatStack,
+    {
+      y: -40,
+      ease: "none",
+      duration: 1,
+    },
+    0
+  );
 }
 
 /* ─────────────────────────────────────────────

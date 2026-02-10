@@ -1,36 +1,127 @@
 ---
-
+import logoDrCall from "../../assets/que es/logo drcall que es.png";
+import telefonoGrande from "../../assets/que es/Telefono bloque de abajo.png";
+import burbuja1 from "../../assets/que es/burbuja chat que es.png";
+import burbuja2 from "../../assets/que es/Brubuja chat que es 2.png";
 ---
 
-<section id="sobre-dr-call" class="py-20 lg:py-28" style="background-color: #EBEBEB;">
-  <div class="mx-auto w-full max-w-screen-lg px-4 text-center">
-    <h2
-      class="text-3xl lg:text-4xl font-bold text-primary mb-8 relative inline-block"
-    >
-      SOBRE DR CALL
-      <span
-        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-accent rounded-full"
-      ></span>
-    </h2>
+<section id="home-what-is" class="relative py-20 lg:py-28 bg-[#EBEBEB]">
+  <div class="mx-auto w-full max-w-screen-xl px-4">
 
-    <div class="prose prose-lg mx-auto text-gray-600 leading-relaxed space-y-6">
-      <p>
-        <span class="font-bold text-primary">DR CALL</span>, es una app que
-        surge con el fin de vincular al médico con su paciente sin necesidad de
-        recurrir al hospital.
+    <!-- Encabezado -->
+    <div class="text-left mb-16 lg:mb-20">
+      <h2 class="text-3xl lg:text-4xl font-bold mb-6" style="color: #003C62; font-family: Poppins, sans-serif;">
+        ¿Qué es Dr.Call?
+      </h2>
+      <p class="text-2xl lg:text-2xl mb-6" style="color: #003C62; font-family: Poppins, sans-serif;">
+        El chat que transforma la <strong class="font-bold">comunicación en salud</strong>
       </p>
-      <p>
-        Dr Call es un marco <span class="text-primary font-medium"
-          >seguro, directo y confiable</span
-        > para responder las consultas de tus pacientes o contactar a tus médicos
-        de confianza por mensaje.
-      </p>
-      <p>
-        Está pensada y desarrollada para facilitar el seguimiento de los médicos
-        a sus pacientes. Al ser una aplicación de post consulta, está abierta a
-        que profesionales de la mayoría de las especialidades puedan hacer uso
-        de Dr Call.
+      <p class="text-base lg:text-lg leading-relaxed" style="color: #003C62; font-family: Poppins, sans-serif;">
+        Crea un entorno digital <strong class="font-bold">seguro y organizado</strong> que reemplaza
+        el WhatsApp personal y unifica la <strong class="font-bold">comunicación entre
+        profesionales y pacientes, brindándole claridad y trazabilidad.</strong>
       </p>
     </div>
+
+    <!-- Mosaico con superposición (MOBILE FIRST) -->
+    <div class="relative mx-auto w-full max-w-[360px] px-4">
+
+      <!-- Grid superior: Cards A y B (cuadradas) -->
+      <div class="grid grid-cols-2 gap-4">
+
+        <!-- Card A: El consultorio en tu celular (azul oscuro) -->
+        <div
+          data-entrance="left"
+          class="aspect-square bg-[#023B5F] text-white rounded-2xl shadow-md flex items-center justify-center p-4"
+        >
+          <h3 class="text-md font-bold leading-tight text-left">
+            El consultorio<br />en tu celular
+          </h3>
+        </div>
+
+        <!-- Card B: Logo watermark (turquesa) con overlay para contraste -->
+        <div
+          data-entrance="right"
+          class="aspect-square bg-[#53F1C3] rounded-2xl shadow-md relative overflow-hidden"
+        >
+          <!-- Logo centrado -->
+          <img
+            src={logoDrCall.src}
+            alt="Dr Call Logo"
+            class="absolute inset-0 m-auto w-[70%] opacity-50 object-contain"
+          />
+          <!-- Overlay para mejorar contraste -->
+          <div class="absolute inset-0 bg-black/10"></div>
+        </div>
+      </div>
+
+      <!-- Card C: Texto + Imagen (en flujo normal, SIN -mt) -->
+      <div
+        data-entrance="up"
+        class="relative mt-4 rounded-2xl bg-[#EBEBEB] min-h-[150px] pt-5 pb-5"
+        style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);"
+      >
+        <!-- Imagen anclada ABAJO-IZQUIERDA (sale hacia arriba) -->
+        <img
+          src={telefonoGrande.src}
+          alt="Teléfono mostrando Dr Call"
+          class="pointer-events-none absolute bottom-0 w-[350px] object-contain drop-shadow-xl rounded-bl-2xl z-30"
+        />
+
+        <!-- Texto ABAJO-DERECHA, alineado a la izquierda -->
+        <div class="absolute right-5 bottom-5 w-[100px] text-left font-bold leading-tight" style="color: #003C62; font-family: Poppins, sans-serif;">
+          <div>Seguro.</div>
+          <div>Profesional.</div>
+          <div>Ordenado.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini chat viewport (2 burbujas) -->
+    <div
+      class="what-is-chat-viewport relative w-full max-w-md mx-auto overflow-hidden mt-16"
+      data-what-is-chat-viewport
+    >
+      <div class="what-is-chat-stack flex flex-col gap-3 px-4" data-what-is-chat-stack>
+        <!-- Bubble 1 -->
+        <div class="what-is-bubble flex justify-end" data-what-is-bubble="1">
+          <img
+            src={burbuja1.src}
+            alt="Mensaje del paciente"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg rounded-lg"
+          />
+        </div>
+        <!-- Bubble 2 -->
+        <div class="what-is-bubble flex justify-start" data-what-is-bubble="2">
+          <img
+            src={burbuja2.src}
+            alt="Respuesta del doctor"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg rounded-lg"
+          />
+        </div>
+      </div>
+    </div>
+
   </div>
+
+  <!-- Gradient fade hacia la siguiente sección -->
+  <div
+    class="absolute bottom-0 left-0 right-0 h-60 z-30 pointer-events-none"
+    style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.4) 30%, rgba(235,235,235,0.9) 60%, #EBEBEB 100%);"
+  ></div>
 </section>
+
+<script>
+  import { initBlock2Entrances } from "../../lib/animations/gsap";
+  initBlock2Entrances();
+</script>
+
+<style>
+  .what-is-chat-viewport {
+    height: 200px;
+  }
+
+  .what-is-bubble {
+    will-change: transform, opacity, filter;
+  }
+</style>
