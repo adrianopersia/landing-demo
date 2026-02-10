@@ -264,57 +264,48 @@ export function initBlock2Entrances() {
 }
 
 /* ─────────────────────────────────────────────
-   3. How it works – Horizontal scroll (steps)
-   Selector: #home-how-works  [data-step="1|2|3"]
+   3. How it works – Static composition with overlapping elements
+   Selector: #home-how-works  [data-entrance="left|right|up"]
    ───────────────────────────────────────────── */
-export function initHowItWorksHorizontalScroll() {
+export function initHowItWorksStatic() {
   const section = document.querySelector<HTMLElement>("#home-how-works");
   if (!section) return;
 
-  const track = section.querySelector<HTMLElement>("[data-scroll-track]");
-  if (!track) return;
+  const items = section.querySelectorAll<HTMLElement>("[data-entrance]");
+  if (!items.length) return;
 
-  const steps = track.querySelectorAll<HTMLElement>("[data-step]");
-  if (!steps.length) return;
-
+  /* ── Accesibilidad: sin movimiento ── */
   if (prefersReducedMotion()) {
-    steps.forEach((s) => gsap.set(s, { opacity: 1 }));
+    items.forEach((el) => gsap.set(el, { opacity: 1, x: 0, y: 0 }));
     return;
   }
 
-  // Fade-in each step as it enters viewport
-  steps.forEach((step) =>
-    gsap.set(step, { opacity: 0, scale: 0.92 })
-  );
+  /* ── Entradas desde direcciones ── */
+  const dirMap: Record<string, { x: number; y: number }> = {
+    left: { x: -40, y: 0 },
+    right: { x: 40, y: 0 },
+    up: { x: 0, y: 40 },
+  };
 
-  const scrollDistance = track.scrollWidth - section.offsetWidth;
+  items.forEach((el, i) => {
+    const dir = el.dataset.entrance ?? "up";
+    const offset = dirMap[dir] ?? dirMap.up;
 
-  gsap.to(track, {
-    x: -scrollDistance,
-    ease: "none",
-    scrollTrigger: {
-      trigger: section,
-      start: "top top",
-      end: () => `+=${scrollDistance}`,
-      scrub: 0.5,
-      pin: true,
-      anticipatePin: 1,
-      onUpdate: (self) => {
-        // Reveal steps as they scroll into view
-        steps.forEach((step) => {
-          const rect = step.getBoundingClientRect();
-          const inView = rect.left < window.innerWidth * 0.8 && rect.right > 0;
-          if (inView) {
-            gsap.to(step, {
-              opacity: 1,
-              scale: 1,
-              duration: 0.4,
-              overwrite: "auto",
-            });
-          }
-        });
+    gsap.set(el, { opacity: 0, ...offset });
+
+    gsap.to(el, {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      duration: 0.8,
+      delay: i * 0.15,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: section,
+        start: "top 70%",
+        toggleActions: "play none none none",
       },
-    },
+    });
   });
 }
 
