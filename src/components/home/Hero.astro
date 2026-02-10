@@ -5,81 +5,114 @@ import mensaje2 from "../../assets/hero/mensaje 2 hero.png";
 import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
 ---
 
-<!-- Wrapper: extra height provides scroll distance while hero stays pinned -->
-<div class="hero-wrapper" style="height: 250vh;">
-  <section class="hero-section sticky top-0 w-full h-screen overflow-hidden">
-    <!-- Background Image -->
-    <div class="absolute inset-0 z-0">
-      <img
-        src={backgroundHero.src}
-        alt="Hero Background"
-        class="w-full h-full object-cover"
-      />
-    </div>
+<div id="home-hero" class="relative w-full h-screen">
+  <!-- Background Image (incluye el teléfono/mano) -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src={backgroundHero.src}
+      alt="Hero Background"
+      class="w-full h-full object-cover"
+    />
+  </div>
 
-    <!-- Top Gradient Overlay -->
-    <div class="gradient-overlay absolute top-0 left-0 right-0 z-10"></div>
+  <!-- Top Gradient Overlay -->
+  <div class="hero-gradient-overlay absolute top-0 left-0 right-0 z-10"></div>
 
-    <!-- Content Container -->
-    <div class="relative z-20 w-full h-full flex flex-col">
-      <!-- Header Content -->
-      <div class="flex-1 flex flex-col items-center justify-start pt-6 px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl">
-          <h1 class="hero-title text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4">
-            La <strong class="font-bold">evolución</strong> de la<br />comunicación en <strong class="font-bold">salud!</strong>
-          </h1>
+  <!-- Content layer -->
+  <div class="relative z-20 w-full h-full flex flex-col">
 
-          <p class="hero-subtitle text-white text-sm sm:text-base md:text-lg mb-8 max-w-4xl mx-auto font-light leading-relaxed">
-            La plataforma <strong class="font-semibold">post consulta</strong> que conecta profesionales y pacientes de manera <strong class="font-semibold">segura, directa y confiable.</strong>
-          </p>
+    <!-- Texto + CTAs -->
+    <div class="flex flex-col items-center pt-6 px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl">
+        <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4">
+          La <strong class="font-bold">evolución</strong> de la<br />
+          comunicación en <strong class="font-bold">salud!</strong>
+        </h1>
 
-          <!-- CTA Buttons -->
-          <div class="flex flex-row gap-4 justify-center items-center mb-40">
-            <a
-              href="#"
-              class="js-download-app inline-block bg-accent text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-accent/90 transition-all shadow-lg text-center text-sm"
-            >
-              Descarga la app
-            </a>
-            <a
-              href="#"
-              class="inline-block bg-white text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-white/90 transition-all shadow-lg text-center text-sm"
-            >
-              Conocé más
-            </a>
-          </div>
-        </div>
-      </div>
+        <p class="text-white text-sm sm:text-base md:text-lg mb-6 max-w-4xl mx-auto font-light leading-relaxed">
+          La plataforma <strong class="font-semibold">post consulta</strong> que
+          conecta profesionales y pacientes de manera
+          <strong class="font-semibold">segura, directa y confiable.</strong>
+        </p>
 
-      <!-- Messages Container - Scroll Animated -->
-      <div class="messages-container relative px-4 pb-20 max-w-2xl">
-        <!-- Message 1 - Left aligned -->
-        <div class="message-bubble flex justify-start" data-bubble="0">
-          <img src={mensaje1.src} alt="Mensaje 1" class="max-w-[280px] drop-shadow-lg" />
-        </div>
-
-        <!-- Message 2 - Right aligned -->
-        <div class="message-bubble flex justify-end" data-bubble="1">
-          <img src={mensaje2.src} alt="Mensaje 2" class="max-w-[280px] drop-shadow-lg" />
-        </div>
-
-        <!-- Message 3 - Left aligned -->
-        <div class="message-bubble flex justify-start relative" data-bubble="2">
-          <img src={mensaje3.src} alt="Mensaje 3" class="max-w-[280px] drop-shadow-lg" />
+        <div class="flex flex-row gap-4 justify-center items-center">
+          <a
+            href="#"
+            class="js-download-app inline-block bg-accent text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-accent/90 transition-all shadow-lg text-center text-sm"
+          >
+            Descarga la app
+          </a>
+          <a
+            href="#"
+            class="inline-block bg-white text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-white/90 transition-all shadow-lg text-center text-sm"
+          >
+            Conocé más
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Gradient Fade to Background Color -->
+    <!-- Spacer: empuja el chat viewport hacia la zona inferior (debajo del teléfono del fondo) -->
+    <div class="flex-1"></div>
+    <!-- Margen extra entre el teléfono del fondo y las burbujas -->
+    <div class="h-12 sm:h-16"></div>
+
+    <!--
+      Chat Viewport (MÁSCARA):
+      overflow-hidden recorta las burbujas para que no atraviesen el teléfono.
+      La altura define cuánta zona de chat se ve debajo del phone.
+    -->
     <div
-      class="absolute bottom-0 left-0 right-0 h-96 z-30 pointer-events-none"
-      style="background: linear-gradient(to bottom, transparent 0%, rgba(235, 235, 235, 0.4) 30%, rgba(235, 235, 235, 0.9) 60%, #EBEBEB 100%);"
-    ></div>
-  </section>
+      class="hero-chat-viewport relative w-full max-w-md mx-auto"
+      data-chat-viewport
+    >
+      <!--
+        Chat Stack: se mueve con translateY negativo vía GSAP
+        para simular scroll de conversación real.
+      -->
+      <div class="hero-chat-stack flex flex-col gap-3 px-4 mt-10" data-chat-stack>
+        <!-- Bubble 1 — izquierda (doctor) -->
+        <div class="hero-bubble flex justify-start" data-bubble="1">
+          <img
+            src={mensaje1.src}
+            alt="Mensaje del doctor"
+            class="max-w-[75%] sm:max-w-[280px] drop-shadow-lg rounded-lg"
+          />
+        </div>
+        <!-- Bubble 2 — derecha (paciente) -->
+        <div class="hero-bubble flex justify-end" data-bubble="2">
+          <img
+            src={mensaje2.src}
+            alt="Respuesta del paciente"
+            class="max-w-[75%] sm:max-w-[280px] drop-shadow-lg rounded-lg"
+          />
+        </div>
+        <!-- Bubble 3 — izquierda (doctor) -->
+        <div class="hero-bubble flex justify-start" data-bubble="3">
+          <img
+            src={mensaje3.src}
+            alt="Mensaje del doctor"
+            class="max-w-[75%] sm:max-w-[280px] drop-shadow-lg rounded-lg"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom gradient fade hacia la siguiente sección -->
+  <div
+    class="absolute bottom-0 left-0 right-0 h-60 z-30 pointer-events-none"
+    style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.4) 30%, rgba(235,235,235,0.9) 60%, #EBEBEB 100%);"
+  ></div>
 </div>
 
+<script>
+  import { initHeroChatScroll } from "../../lib/animations/gsap";
+  initHeroChatScroll();
+</script>
+
 <style>
-  .gradient-overlay {
+  .hero-gradient-overlay {
     height: 35vh;
     background: linear-gradient(
       rgba(0, 74, 105, 0.7) 17%,
@@ -92,89 +125,16 @@ import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
     mix-blend-mode: multiply;
   }
 
-  .messages-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  .hero-chat-viewport {
+    overflow: hidden;
+    /*
+      Altura de la zona visible del chat.
+      Ajustá este valor para mostrar más o menos burbujas.
+    */
+    height: 45vh;
   }
 
-  .message-bubble {
+  .hero-bubble {
     will-change: transform, opacity, filter;
   }
 </style>
-
-<script>
-  function lerp(a: number, b: number, t: number): number {
-    return a + (b - a) * t;
-  }
-
-  function applyStyles(el: HTMLElement, opacity: number, y: number, blur: number) {
-    el.style.opacity = opacity.toString();
-    el.style.transform = `translateY(${y}px)`;
-    el.style.filter = blur > 0.1 ? `blur(${blur}px)` : 'none';
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const wrapper = document.querySelector<HTMLElement>('.hero-wrapper');
-    const bubbles = document.querySelectorAll<HTMLElement>('[data-bubble]');
-
-    if (!wrapper || bubbles.length < 3) return;
-
-    const b1 = bubbles[0];
-    const b2 = bubbles[1];
-    const b3 = bubbles[2];
-
-    function update() {
-      const rect = wrapper!.getBoundingClientRect();
-      const scrollable = wrapper!.offsetHeight - window.innerHeight;
-      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-
-      if (progress <= 0.5) {
-        const t = progress / 0.5;
-
-        applyStyles(b1,
-          lerp(1, 0, t),
-          lerp(0, -120, t),
-          lerp(0, 8, t)
-        );
-        applyStyles(b2,
-          lerp(0.55, 1, t),
-          lerp(12, -60, t),
-          lerp(3, 0, t)
-        );
-        applyStyles(b3,
-          lerp(0.2, 0.2, t),
-          lerp(24, 0, t),
-          8
-        );
-      } else {
-        const t = (progress - 0.5) / 0.5;
-
-        applyStyles(b1, 0, -120, 8);
-        applyStyles(b2,
-          lerp(1, 0, t),
-          lerp(-60, -180, t),
-          lerp(0, 8, t)
-        );
-        applyStyles(b3,
-          lerp(0.2, 1, t),
-          lerp(0, -60, t),
-          lerp(8, 0, t)
-        );
-      }
-    }
-
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          update();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
-
-    update();
-  });
-</script>

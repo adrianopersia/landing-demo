@@ -14,6 +14,9 @@
     "@aws-sdk/client-ses": "^3.964.0",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.6",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "gsap": "^3.14.2",
     "tailwindcss": "^4.1.18"
   }
 }
