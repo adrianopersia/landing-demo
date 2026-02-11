@@ -1,63 +1,80 @@
 ---
-// Las 3 imágenes de slides contienen las cards completas con phone + texto
 import slide1 from "../../assets/como funciona/slide 1.png";
 import slide2 from "../../assets/como funciona/slide 2.png";
 import slide3 from "../../assets/como funciona/slide 3.png";
 ---
 
-<section id="home-how-works" class="relative bg-[#EBEBEB] py-12">
-  <div class="mx-auto w-full max-w-[360px] px-4">
+<section id="home-how-works" class="relative bg-[#EBEBEB] py-12 overflow-hidden">
 
-    <!-- Título -->
-    <h2 class="text-3xl font-bold text-center mb-12" style="color: #003C62; font-family: Poppins, sans-serif;">
-      ¿Cómo funciona?
-    </h2>
+  <!-- Título -->
+  <h2 class="text-3xl font-bold text-center mb-8 px-4" style="color: #003C62; font-family: Poppins, sans-serif;">
+    ¿Cómo funciona?
+  </h2>
 
-    <!-- Composición de 3 cards superpuestas -->
-    <div class="relative min-h-[500px]">
+  <!-- Swiper container -->
+  <div class="how-swiper swiper w-full overflow-hidden">
+    <div class="swiper-wrapper">
 
-      <!-- Card 2: REGISTRATE (arriba-derecha, medio tamaño) -->
-      <div
-        class="absolute top-0 right-0 w-[55%] z-20"
-        data-entrance="right"
-      >
-        <img
-          src={slide2.src}
-          alt="Paso 2: Registrate"
-          class="w-full h-auto drop-shadow-xl"
-        />
+      <!-- Slide 1: Descargá -->
+      <div class="swiper-slide how-slide">
+        <img src={slide1.src} alt="Paso 1: Descargá" class="w-full h-auto" />
       </div>
 
-      <!-- Card 1: DESCARGÁ (centro-izquierda, tamaño grande) -->
-      <div
-        class="absolute top-1/2 -translate-y-1/2 left-0 w-[65%] z-30"
-        data-entrance="left"
-      >
-        <img
-          src={slide1.src}
-          alt="Paso 1: Descargá"
-          class="w-full h-auto drop-shadow-2xl"
-        />
+      <!-- Slide 2: Registrate -->
+      <div class="swiper-slide how-slide">
+        <img src={slide2.src} alt="Paso 2: Registrate" class="w-full h-auto" />
       </div>
 
-      <!-- Card 3: USÁ (abajo-izquierda, tamaño pequeño) -->
-      <div
-        class="absolute bottom-0 left-0 w-[50%] z-10"
-        data-entrance="up"
-      >
-        <img
-          src={slide3.src}
-          alt="Paso 3: Usá"
-          class="w-full h-auto drop-shadow-lg"
-        />
+      <!-- Slide 3: Usá -->
+      <div class="swiper-slide how-slide">
+        <img src={slide3.src} alt="Paso 3: Usá" class="w-full h-auto" />
       </div>
 
     </div>
-
   </div>
+
 </section>
 
 <script>
-  import { initHowItWorksStatic } from "../../lib/animations/gsap";
-  initHowItWorksStatic();
+  import Swiper from "swiper";
+  import "swiper/css";
+
+  new Swiper(".how-swiper", {
+    centeredSlides: true,
+    loop: true,
+    slidesPerView: "auto",
+    grabCursor: true,
+    speed: 400,
+  });
 </script>
+
+<style>
+  /* Clipear la sección entera para que nada sobresalga del viewport */
+  #home-how-works {
+    overflow: clip;
+  }
+
+  /* Forzar overflow hidden sobre Swiper */
+  .how-swiper {
+    overflow: hidden !important;
+  }
+
+  /* Tamaño base de cada slide */
+  .how-slide {
+    width: 65%;
+    max-width: 300px;
+    /* Estado INACTIVO: reducido, borroso, semitransparente */
+    transform: scale(0.8);
+    opacity: 0.5;
+    filter: blur(4px);
+    transition: transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease;
+  }
+
+  /* Estado ACTIVO: foco central, nítido y grande */
+  .how-slide:global(.swiper-slide-active) {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+    z-index: 10;
+  }
+</style>

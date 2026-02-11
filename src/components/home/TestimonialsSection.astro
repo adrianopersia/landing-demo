@@ -1,6 +1,4 @@
 ---
-import TestimonialCard from "../shared/TestimonialCard.astro";
-
 const testimonials = [
   {
     quote:
@@ -35,18 +33,97 @@ const testimonials = [
 ];
 ---
 
-<section class="py-20 bg-white">
-  <div class="mx-auto w-full max-w-screen-xl px-4">
-    <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12">
-      Lo que dicen de nosotros
-    </h2>
+<section id="home-testimonials" class="relative py-16">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {
-        testimonials.map((t) => (
-          <TestimonialCard quote={t.quote} author={t.author} role={t.role} />
-        ))
-      }
+  <!-- Título -->
+  <h2 class="text-3xl font-bold text-center mb-10 px-4 text-white" style="font-family: Poppins, sans-serif;">
+    Lo que dicen de nosotros
+  </h2>
+
+  <!-- Swiper vertical -->
+  <div class="testimonials-swiper swiper mx-auto w-full max-w-[360px] px-4">
+    <div class="swiper-wrapper">
+
+      {testimonials.map((t) => (
+        <div class="swiper-slide testimonial-slide">
+          <div class="bg-white rounded-2xl shadow-xl p-6">
+
+            {/* Comillas decorativas */}
+            <svg class="w-8 h-8 mb-3 text-[#00E0C6]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11 7.05C7.28 7.56 4.5 10.72 4.5 14.5c0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.95-1.4-3.57-3.24-3.93.42-1.6 1.7-2.94 3.24-3.52L11 7.05zM20.5 7.05c-3.72.51-6.5 3.67-6.5 7.45 0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.95-1.4-3.57-3.24-3.93.42-1.6 1.7-2.94 3.24-3.52L20.5 7.05z" />
+            </svg>
+
+            {/* Testimonio */}
+            <p class="text-gray-700 text-sm leading-relaxed italic mb-4">
+              "{t.quote}"
+            </p>
+
+            {/* Autor */}
+            <div>
+              <p class="font-bold text-sm" style="color: #003C62;">{t.author}</p>
+              <p class="text-xs text-[#00E0C6] font-medium">{t.role}</p>
+            </div>
+
+          </div>
+        </div>
+      ))}
+
     </div>
   </div>
+
 </section>
+
+<script>
+  import Swiper from "swiper";
+  import { Mousewheel } from "swiper/modules";
+  import "swiper/css";
+
+  new Swiper(".testimonials-swiper", {
+    direction: "vertical",
+    centeredSlides: true,
+    slidesPerView: "auto",
+    loop: true,
+    grabCursor: true,
+    speed: 500,
+    mousewheel: {
+      forceToAxis: true,
+      sensitivity: 0.8,
+      releaseOnEdges: true,
+    },
+    modules: [Mousewheel],
+  });
+</script>
+
+<style>
+  /* Altura fija requerida para swiper vertical */
+  .testimonials-swiper {
+    height: 500px;
+  }
+
+  /* Tamaño base de cada slide (auto para que tome el alto de su contenido) */
+  .testimonial-slide {
+    height: auto !important;
+    padding: 8px 0;
+    /* Estado INACTIVO */
+    transform: scale(0.85);
+    opacity: 0.4;
+    filter: blur(3px);
+    transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+  }
+
+  /* Estado ACTIVO: foco central */
+  .testimonial-slide:global(.swiper-slide-active) {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+    z-index: 10;
+  }
+
+  /* Slides adyacentes: intermedio */
+  .testimonial-slide:global(.swiper-slide-prev),
+  .testimonial-slide:global(.swiper-slide-next) {
+    opacity: 0.5;
+    transform: scale(0.9);
+    filter: blur(2px);
+  }
+</style>

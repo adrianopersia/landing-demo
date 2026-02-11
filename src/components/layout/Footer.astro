@@ -1,32 +1,54 @@
 ---
-
+import handFooter from "../../assets/footer/hand footer.png";
+import appStore from "../../assets/footer/appstore.png";
+import playStore from "../../assets/footer/playstore.png";
+import footerBg from "../../assets/footer/background footer.png";
 ---
 
-<footer class="bg-primary text-white py-12">
-  <div
-    class="mx-auto w-full max-w-screen-xl px-4 flex flex-col md:flex-row items-center justify-between gap-8"
-  >
-    <!-- Logo & Copyright -->
-    <div class="flex flex-col items-center md:items-start gap-4">
-      <img src="/Logo Blanco.png" alt="Dr Call" class="h-20 w-auto" />
-      <p class="text-sm text-gray-300 text-center md:text-left">
-        &copy; {new Date().getFullYear()} Dr Call. Todos los derechos reservados.
+<footer class="relative w-full">
+  <div class="footer-body relative z-10 overflow-visible pt-16 pb-10 px-6">
+
+    <!-- Background image -->
+    <img
+      src={footerBg.src}
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover z-0"
+    />
+
+    <!-- Contenido: texto + botones (izquierda) -->
+    <div class="relative z-20 mx-auto w-full max-w-[360px]">
+
+      <p class="text-white text-md w-50 leading-tight mb-8" style="font-family: Poppins, sans-serif;">
+        La plataforma de post consulta que conecta profesionales con sus pacientes de manera
+        <em class="text-white italic font-semibold">segura, directa y confiable.</em>
       </p>
+
+      <!-- Botones de tienda -->
+      <div class="flex gap-3">
+        <a href="#" class="block">
+          <img
+            src={playStore.src}
+            alt="Descargar en Google Play"
+            class="h-7 w-auto object-contain"
+          />
+        </a>
+        <a href="#" class="block">
+          <img
+            src={appStore.src}
+            alt="Descargar en App Store"
+            class="h-7 w-auto object-contain"
+          />
+        </a>
+      </div>
     </div>
 
-    <!-- Links -->
-    <nav
-      class="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-sm font-medium"
-    >
-      <a href="/terminos" class="hover:text-accent transition-colors"
-        >Términos y Condiciones</a
-      >
-      <a href="/privacidad" class="hover:text-accent transition-colors"
-        >Política de Privacidad</a
-      >
-      <a href="/eliminar-cuenta" class="hover:text-accent transition-colors"
-        >Eliminar Cuenta</a
-      >
-    </nav>
+    <!-- Mano con teléfono (sobresale del footer) z-30 -->
+    <img
+      src={handFooter.src}
+      alt="Mano sosteniendo teléfono con Dr Call"
+      class="absolute bottom-0 right-[-20px] z-30 h-[120%] w-auto max-w-none object-contain pointer-events-none"
+    />
+
   </div>
 </footer>
+

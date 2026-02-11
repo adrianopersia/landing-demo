@@ -2,6 +2,10 @@
 
 @import "tailwindcss";
 
+html, body {
+  overflow-x: clip;
+}
+
 @theme {
   --font-sans: 'Poppins', sans-serif;
 

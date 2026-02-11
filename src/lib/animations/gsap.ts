@@ -311,7 +311,7 @@ export function initHowItWorksStatic() {
 
 /* ─────────────────────────────────────────────
    4. Cards reveal (Pro / Paciente)
-   Selector: #home-cards  [data-card="pro|pac"]
+   Selector: #home-cards  [data-card="pro|pac"] [data-entrance="left|right"]
    ───────────────────────────────────────────── */
 export function initCardsReveal() {
   const section = document.querySelector<HTMLElement>("#home-cards");
@@ -321,18 +321,26 @@ export function initCardsReveal() {
   if (!cards.length) return;
 
   if (prefersReducedMotion()) {
-    cards.forEach((c) => gsap.set(c, { opacity: 1, y: 0 }));
+    cards.forEach((c) => gsap.set(c, { opacity: 1, x: 0, y: 0 }));
     return;
   }
 
-  cards.forEach((card, i) => {
-    gsap.set(card, { opacity: 0, y: 60 });
+  const dirMap: Record<string, { x: number; y: number }> = {
+    left: { x: -60, y: 0 },
+    right: { x: 60, y: 0 },
+  };
+
+  cards.forEach((card) => {
+    const dir = card.dataset.entrance ?? "left";
+    const offset = dirMap[dir] ?? { x: 0, y: 40 };
+
+    gsap.set(card, { opacity: 0, ...offset });
 
     gsap.to(card, {
       opacity: 1,
+      x: 0,
       y: 0,
-      duration: 0.7,
-      delay: i * 0.15,
+      duration: 0.8,
       ease: "power3.out",
       scrollTrigger: {
         trigger: card,

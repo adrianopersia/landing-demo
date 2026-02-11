@@ -1,37 +1,124 @@
 ---
-import FeatureCard from "../shared/FeatureCard.astro";
+
 ---
 
-<section class="py-20 bg-gray-50">
-  <div class="mx-auto w-full max-w-screen-xl px-4">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-      <!-- Soy Dr/Dra -->
-      <FeatureCard
-        title="Soy Dr/Dra"
-        subtitle="Tu Tiempo Vale"
-        description="DR CALL te ofrece la oportunidad única de poder administrar tus horarios de atención telefónica, de esta forma evitarás ser interrumpido y podrás realizar tus consultas médicas de manera oportuna."
-        features={[
-          "Administrá tus horarios",
-          "Evitá interrupciones",
-          "Generá ingresos extra",
-        ]}
-        linkHref="/medico"
-        borderColor="primary"
-      />
+<section id="home-cards" class="relative py-16">
+  <div class="mx-auto w-full max-w-[360px] px-4 flex flex-col gap-8">
 
-      <!-- Soy Paciente -->
-      <FeatureCard
-        title="Soy Paciente"
-        subtitle="Tu Salud Conectada"
-        description="DR CALL te permite conectarte con tus médicos en un solo clic. Podrás consultarlos en la comodidad de tu hogar, evitando así movilizarte y las largas colas en las salas de espera."
-        features={[
-          "Consultas desde casa",
-          "Sin salas de espera",
-          "Seguimiento profesional",
-        ]}
-        linkHref="/paciente"
-        borderColor="accent"
-      />
+    <!-- Card 1: Profesional (entra desde la izquierda) -->
+    <div
+      class="bg-[#0B2132] rounded-3xl p-8 shadow-xl"
+      data-card="pro"
+      data-entrance="left"
+    >
+      <h3 class="text-3xl font-bold text-white mb-1" style="font-family: Poppins, sans-serif;">
+        Profesional
+      </h3>
+      <p class="text-[#00E0C6] font-semibold text-lg mb-5" style="font-family: Poppins, sans-serif;">
+        Tu tiempo vale
+      </p>
+
+      <p class="text-white/80 text-sm leading-relaxed mb-6">
+        DR. CALL es una plataforma que complementa tu práctica profesional
+        y ordena la comunicación con tus pacientes en un entorno pensado para eso.
+      </p>
+
+      <!-- Lista con checks -->
+      <ul class="flex flex-col gap-2.5 mb-8">
+        <li class="flex items-center gap-2.5 text-white text-sm">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#00E0C6] flex items-center justify-center">
+            <svg class="w-3 h-3 text-[#0B2132]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span><strong>Gestioná</strong> tus horarios</span>
+        </li>
+        <li class="flex items-center gap-2.5 text-white text-sm">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#00E0C6] flex items-center justify-center">
+            <svg class="w-3 h-3 text-[#0B2132]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span><strong>Evitá</strong> interrupciones</span>
+        </li>
+        <li class="flex items-center gap-2.5 text-white text-sm">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#00E0C6] flex items-center justify-center">
+            <svg class="w-3 h-3 text-[#0B2132]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span><strong>Generá</strong> ingresos extras</span>
+        </li>
+      </ul>
+
+      <!-- CTA -->
+      <a
+        href="#"
+        class="block w-full text-center bg-[#00E0C6] text-[#0B2132] font-semibold py-3 rounded-full hover:bg-[#00E0C6]/90 transition-colors text-sm"
+      >
+        Más información
+      </a>
     </div>
+
+    <!-- Card 2: Paciente (entra desde la derecha) -->
+    <div
+      class="bg-[#0B2132] rounded-3xl p-8 shadow-xl"
+      data-card="pac"
+      data-entrance="right"
+    >
+      <h3 class="text-3xl font-bold text-white mb-1" style="font-family: Poppins, sans-serif;">
+        Paciente
+      </h3>
+      <p class="text-[#00E0C6] font-semibold text-lg mb-5" style="font-family: Poppins, sans-serif;">
+        Tu tiempo vale
+      </p>
+
+      <p class="text-white/80 text-sm leading-relaxed mb-6">
+        DR. CALL te conecta con tu profesional de confianza de
+        <strong class="text-white font-bold">forma, simple y segura.</strong>
+      </p>
+
+      <!-- Lista con checks -->
+      <ul class="flex flex-col gap-2.5 mb-8">
+        <li class="flex items-center gap-2.5 text-white text-sm">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#00E0C6] flex items-center justify-center">
+            <svg class="w-3 h-3 text-[#0B2132]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span><strong>Consultá</strong> desde donde estés</span>
+        </li>
+        <li class="flex items-center gap-2.5 text-white text-sm">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#00E0C6] flex items-center justify-center">
+            <svg class="w-3 h-3 text-[#0B2132]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span><strong>Evitá</strong> salas de esperas y traslados</span>
+        </li>
+        <li class="flex items-center gap-2.5 text-white text-sm">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#00E0C6] flex items-center justify-center">
+            <svg class="w-3 h-3 text-[#0B2132]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span>Con el especialista que conoce <strong>tu historia clínica</strong></span>
+        </li>
+      </ul>
+
+      <!-- CTA -->
+      <a
+        href="#"
+        class="block w-full text-center bg-[#00E0C6] text-[#0B2132] font-semibold py-3 rounded-full hover:bg-[#00E0C6]/90 transition-colors text-sm"
+      >
+        Más información
+      </a>
+    </div>
+
   </div>
 </section>
+
+<script>
+  import { initCardsReveal } from "../../lib/animations/gsap";
+  initCardsReveal();
+</script>
