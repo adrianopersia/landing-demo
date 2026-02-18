@@ -20,12 +20,12 @@ gsap.registerPlugin(ScrollTrigger);
      [data-bubble="1|2|3"]     → burbujas individuales
    ───────────────────────────────────────────── */
 
-/* ── Constantes configurables ── */
+/* ── Constantes compartidas burbujas ── */
 const BUBBLE_SCALE_ACTIVE = 1.03;   // scale cuando es el mensaje activo
-const BUBBLE_SCALE_DEFOCUS = 0.98;  // scale al perder foco
 const BUBBLE_SCALE_FAR = 0.95;      // scale cuando ya quedó atrás
-const BUBBLE_OP_DEFOCUS = 0.8;      // opacity al perder foco (1er paso)
 const BUBBLE_OP_FAR = 0.55;         // opacity cuando ya quedó atrás
+
+/* ── Constantes Hero ── */
 const B3_INITIAL_OP = 0.55;         // opacity inicial bubble 3
 const B3_INITIAL_BLUR = 3;          // blur inicial bubble 3 (px)
 const B3_INITIAL_Y = 12;            // translateY inicial bubble 3
@@ -144,12 +144,7 @@ export function initHeroChatScroll() {
      [data-what-is-bubble="1|2"]              → burbujas del mini chat
    ───────────────────────────────────────────── */
 
-/* ── Constantes mini chat ── */
-const WHAT_IS_OP2 = 0.35;      // opacity inicial bubble 2
-const WHAT_IS_BLUR2 = 6;       // blur inicial bubble 2 (px)
-const WHAT_IS_Y2 = 16;         // translateY inicial bubble 2
-const WHAT_IS_SHIFT_OUT = -80; // cuánto sube bubble1 al salir
-const WHAT_IS_SCROLL_END = 500; // distancia de scroll del mini chat
+/* ── Constantes mini chat "Qué es" ── */
 
 export function initBlock2Entrances() {
   const section = document.querySelector<HTMLElement>("#home-what-is");
@@ -164,17 +159,17 @@ export function initBlock2Entrances() {
   if (prefersReducedMotion()) {
     cards.forEach((el) => gsap.set(el, { opacity: 1, x: 0, y: 0 }));
     if (b1 && b2) {
-      gsap.set(b1, { opacity: 1, y: 0, filter: "none" });
-      gsap.set(b2, { opacity: WHAT_IS_OP2, y: WHAT_IS_Y2, filter: `blur(${WHAT_IS_BLUR2}px)` });
+      gsap.set(b1, { opacity: 1, y: 0, scale: 1 });
+      gsap.set(b2, { opacity: 1, y: 0, scale: 1 });
     }
     return;
   }
 
   /* ── 1. Animación de entrada de cards (NO scrub, solo once) ── */
   const dirMap: Record<string, { x: number; y: number }> = {
-    left: { x: -40, y: 0 },
-    right: { x: 40, y: 0 },
-    up: { x: 0, y: 40 },
+    left: { x: -80, y: 0 },
+    right: { x: 80, y: 0 },
+    up: { x: 0, y: 60 },
   };
 
   cards.forEach((el, i) => {
@@ -187,9 +182,9 @@ export function initBlock2Entrances() {
       opacity: 1,
       x: 0,
       y: 0,
-      duration: 0.7,
-      delay: i * 0.15,  // stagger entre cards
-      ease: "power3.out",
+      duration: 1,
+      delay: i * 0.15,
+      ease: "power2.out",
       scrollTrigger: {
         trigger: section,
         start: "top 70%",
@@ -198,58 +193,51 @@ export function initBlock2Entrances() {
     });
   });
 
-  /* ── 2. Mini chat con 2 burbujas (scrub local) ── */
+  /* ── 2. Mini chat con 2 burbujas (b1 visible, b2 difuminada) ── */
   if (!chatStack || !b1 || !b2) return;
 
-  // Estado inicial
-  gsap.set(b1, { opacity: 1, y: 0, filter: "blur(0px)" });
-  gsap.set(b2, { opacity: WHAT_IS_OP2, y: WHAT_IS_Y2, filter: `blur(${WHAT_IS_BLUR2}px)` });
+  // Estado inicial: b1 visible, b2 con blur (igual que Hero)
+  gsap.set(b1, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" });
+  gsap.set(b2, { opacity: B3_INITIAL_OP, y: B3_INITIAL_Y, scale: 1, filter: `blur(${B3_INITIAL_BLUR}px)` });
 
   const miniChatTl = gsap.timeline({
     scrollTrigger: {
       trigger: chatStack,
-      start: "top 80%",
-      end: `+=${WHAT_IS_SCROLL_END}`,
-      scrub: 0.8,
+      start: "top 85%",
+      end: "+=600",
+      scrub: true,
     },
   });
 
-  // b1 sale hacia arriba + blur
-  miniChatTl.to(
-    b1,
-    {
-      opacity: 0,
-      y: WHAT_IS_SHIFT_OUT,
-      filter: `blur(${WHAT_IS_BLUR2}px)`,
-      ease: "power2.in",
-      duration: 1,
-    },
-    0
-  );
+  /*
+   * Al scrollear:
+   * - Bubble 1 pierde foco y sale hacia arriba
+   * - Bubble 2 se vuelve nítida y gana scale activo
+   * - chatStack sube
+   */
+  miniChatTl.to(b1, {
+    opacity: 0,
+    y: -80,
+    scale: BUBBLE_SCALE_FAR,
+    filter: `blur(${B3_INITIAL_BLUR}px)`,
+    ease: "power2.in",
+    duration: 1,
+  }, 0);
 
-  // b2 se vuelve nítida
-  miniChatTl.to(
-    b2,
-    {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      ease: "power2.out",
-      duration: 1,
-    },
-    0
-  );
+  miniChatTl.to(b2, {
+    opacity: 1,
+    y: 0,
+    scale: BUBBLE_SCALE_ACTIVE,
+    filter: "blur(0px)",
+    ease: "power2.out",
+    duration: 1,
+  }, 0);
 
-  // chatStack sube un poco
-  miniChatTl.to(
-    chatStack,
-    {
-      y: -40,
-      ease: "none",
-      duration: 1,
-    },
-    0
-  );
+  miniChatTl.to(chatStack, {
+    y: -30,
+    ease: "none",
+    duration: 1,
+  }, 0);
 }
 
 /* ─────────────────────────────────────────────

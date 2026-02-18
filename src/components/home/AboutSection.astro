@@ -1,8 +1,8 @@
 ---
 import logoDrCall from "../../assets/que es/logo drcall que es.png";
-import telefonoGrande from "../../assets/que es/Telefono bloque de abajo.png";
-import burbuja1 from "../../assets/que es/burbuja chat que es.png";
-import burbuja2 from "../../assets/que es/Brubuja chat que es 2.png";
+import telefonoGrande from "../../assets/hero/nuevo/Clip path group (1).png";
+import burbuja1 from "../../assets/hero/nuevo/Segundo chat 1.png";
+import burbuja2 from "../../assets/hero/nuevo/Segundo chat 2.png";
 ---
 
 <section id="home-what-is" class="relative lg:py-28 bg-[#EBEBEB]">
@@ -79,24 +79,24 @@ import burbuja2 from "../../assets/que es/Brubuja chat que es 2.png";
 
     <!-- Mini chat viewport (2 burbujas) -->
     <div
-      class="what-is-chat-viewport relative w-full max-w-md mx-auto overflow-hidden mt-16"
+      class="what-is-chat-viewport relative w-full max-w-lg mx-auto mt-16"
       data-what-is-chat-viewport
     >
       <div class="what-is-chat-stack flex flex-col gap-3 px-4" data-what-is-chat-stack>
-        <!-- Bubble 1 -->
+        <!-- Bubble 1 — derecha (paciente, enviado) -->
         <div class="what-is-bubble flex justify-end" data-what-is-bubble="1">
           <img
             src={burbuja1.src}
-            alt="Mensaje del paciente"
-            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg rounded-lg"
+            alt="Buen día! Doc, le hago una consulta. ¿Puedo hacer actividad física? O cuanto debo esperar 9:49"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
           />
         </div>
-        <!-- Bubble 2 -->
+        <!-- Bubble 2 — izquierda (doctor, recibido) -->
         <div class="what-is-bubble flex justify-start" data-what-is-bubble="2">
           <img
             src={burbuja2.src}
-            alt="Respuesta del doctor"
-            class="max-w-[80%] sm:max-w-[320px] rounded-lg"
+            alt="Hola Valentín, ¿Cómo estás? Es muy importante que pase por lo menos 1 mes después de la cirugía. 9:50"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
           />
         </div>
       </div>
@@ -106,8 +106,8 @@ import burbuja2 from "../../assets/que es/Brubuja chat que es 2.png";
 
   <!-- Gradient fade hacia la siguiente sección -->
   <div
-    class="absolute bottom-0 left-0 right-0 h-60 z-30 pointer-events-none"
-    style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.4) 30%, rgba(235,235,235,0.9) 60%, #EBEBEB 100%);"
+    class="absolute bottom-0 left-0 right-0 h-32 z-30 pointer-events-none"
+    style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.5) 50%, #EBEBEB 100%);"
   ></div>
 </section>
 
@@ -117,11 +117,7 @@ import burbuja2 from "../../assets/que es/Brubuja chat que es 2.png";
 </script>
 
 <style>
-  .what-is-chat-viewport {
-    height: 300px;
-  }
-
   .what-is-bubble {
-    will-change: transform, opacity, filter;
+    will-change: transform, opacity;
   }
 </style>
