@@ -14,21 +14,24 @@ import { prefersReducedMotion } from "./utils";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ─────────────────────────────────────────────
-   1. Hero – Chat bubble scroll reveal
+   1. Hero – Chat bubble sequential scroll reveal
    Selector: #home-hero
      [data-chat-stack]         → el stack que se mueve hacia arriba
      [data-bubble="1|2|3"]     → burbujas individuales
    ───────────────────────────────────────────── */
 
 /* ── Constantes configurables ── */
-const OP2 = 1;       // opacity inicial bubble 2 (nítida como b1)
-const OP3 = 0.55;    // opacity inicial bubble 3
-const BLUR2 = 0;     // blur inicial bubble 2 (px)
-const BLUR3 = 3;     // blur inicial bubble 3 (px)
-const Y2 = 12;       // translateY inicial bubble 2
-const Y3 = 24;       // translateY inicial bubble 3
-const SHIFT_OUT = -120; // cuánto sube una burbuja al "salir"
-const SCROLL_END = 1200; // distancia de scroll total (px)
+const BUBBLE_SCALE_ACTIVE = 1.03;   // scale cuando es el mensaje activo
+const BUBBLE_SCALE_DEFOCUS = 0.98;  // scale al perder foco
+const BUBBLE_SCALE_FAR = 0.95;      // scale cuando ya quedó atrás
+const BUBBLE_OP_DEFOCUS = 0.8;      // opacity al perder foco (1er paso)
+const BUBBLE_OP_FAR = 0.55;         // opacity cuando ya quedó atrás
+const B3_INITIAL_OP = 0.55;         // opacity inicial bubble 3
+const B3_INITIAL_BLUR = 3;          // blur inicial bubble 3 (px)
+const B3_INITIAL_Y = 12;            // translateY inicial bubble 3
+const STACK_SHIFT_1 = -30;          // cuánto sube el stack en fase 2
+const STACK_SHIFT_2 = -60;          // cuánto sube el stack en fase 3
+const SCROLL_END = 1500;            // distancia de scroll total (px)
 
 export function initHeroChatScroll() {
   const section = document.querySelector<HTMLElement>("#home-hero");
@@ -43,16 +46,16 @@ export function initHeroChatScroll() {
 
   /* ── Accesibilidad: sin movimiento ── */
   if (prefersReducedMotion()) {
-    gsap.set(b1, { opacity: 1, y: 0, filter: "none" });
-    gsap.set(b2, { opacity: OP2, y: Y2, filter: `blur(${BLUR2}px)` });
-    gsap.set(b3, { opacity: OP3, y: Y3, filter: `blur(${BLUR3}px)` });
+    gsap.set(b1, { opacity: 1, y: 0, scale: 1, filter: "none" });
+    gsap.set(b2, { opacity: 1, y: 0, scale: 1, filter: "none" });
+    gsap.set(b3, { opacity: B3_INITIAL_OP, y: B3_INITIAL_Y, scale: 1, filter: `blur(${B3_INITIAL_BLUR}px)` });
     return;
   }
 
-  /* ── Estado inicial ── */
-  gsap.set(b1, { opacity: 1, y: 0, filter: "blur(0px)" });
-  gsap.set(b2, { opacity: OP2, y: Y2, filter: `blur(${BLUR2}px)` });
-  gsap.set(b3, { opacity: OP3, y: Y3, filter: `blur(${BLUR3}px)` });
+  /* ── Estado inicial: b1 y b2 visibles, b3 con blur ── */
+  gsap.set(b1, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" });
+  gsap.set(b2, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" });
+  gsap.set(b3, { opacity: B3_INITIAL_OP, y: B3_INITIAL_Y, scale: 1, filter: `blur(${B3_INITIAL_BLUR}px)` });
 
   /* ── Timeline con ScrollTrigger ── */
   const tl = gsap.timeline({
@@ -68,83 +71,69 @@ export function initHeroChatScroll() {
 
   /*
    * Primera mitad (0 → 0.5):
-   * - chatStack sube progresivamente
-   * - bubble1 se desvanece + blur + sube (sale)
-   * - bubble2 pasa a nítida (opacity 1, blur 0, y 0)
+   * - Bubble 1 pierde foco y sale hacia arriba
+   * - Bubble 2 gana scale activo
+   * - Bubble 3 empieza a acercarse
+   * - chatStack sube
    */
-  tl.to(
-    chatStack,
-    { y: -60, ease: "none", duration: 0.5 },
-    0
-  );
-  tl.to(
-    b1,
-    {
-      opacity: 0,
-      y: SHIFT_OUT,
-      filter: `blur(${BLUR3}px)`,
-      ease: "power2.in",
-      duration: 0.5,
-    },
-    0
-  );
-  tl.to(
-    b2,
-    {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      ease: "power2.out",
-      duration: 0.5,
-    },
-    0
-  );
-  // bubble3 empieza a acercarse un poco durante la primera mitad
-  tl.to(
-    b3,
-    {
-      opacity: 0.4,
-      y: Y3 * 0.5,
-      filter: `blur(${BLUR3 * 0.6}px)`,
-      ease: "power1.out",
-      duration: 0.5,
-    },
-    0
-  );
+  tl.to(b1, {
+    opacity: 0,
+    y: -120,
+    scale: BUBBLE_SCALE_FAR,
+    filter: `blur(${B3_INITIAL_BLUR}px)`,
+    ease: "power2.in",
+    duration: 0.5,
+  }, 0);
+
+  tl.to(b2, {
+    scale: BUBBLE_SCALE_ACTIVE,
+    ease: "power2.out",
+    duration: 0.5,
+  }, 0);
+
+  tl.to(b3, {
+    opacity: 0.75,
+    y: B3_INITIAL_Y * 0.5,
+    filter: `blur(${B3_INITIAL_BLUR * 0.5}px)`,
+    ease: "power1.out",
+    duration: 0.5,
+  }, 0);
+
+  tl.to(chatStack, {
+    y: STACK_SHIFT_1,
+    ease: "none",
+    duration: 0.5,
+  }, 0);
 
   /*
    * Segunda mitad (0.5 → 1):
+   * - Bubble 2 pierde foco y sale hacia arriba
+   * - Bubble 3 se vuelve nítida y gana scale activo
    * - chatStack sigue subiendo
-   * - bubble2 se desvanece + blur + sube (sale)
-   * - bubble3 pasa a nítida (opacity 1, blur 0, y 0)
    */
-  tl.to(
-    chatStack,
-    { y: -120, ease: "none", duration: 0.5 },
-    0.5
-  );
-  tl.to(
-    b2,
-    {
-      opacity: 0,
-      y: SHIFT_OUT,
-      filter: `blur(${BLUR3}px)`,
-      ease: "power2.in",
-      duration: 0.5,
-    },
-    0.5
-  );
-  tl.to(
-    b3,
-    {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      ease: "power2.out",
-      duration: 0.5,
-    },
-    0.5
-  );
+  tl.to(b2, {
+    opacity: 0,
+    y: -120,
+    scale: BUBBLE_SCALE_FAR,
+    filter: `blur(${B3_INITIAL_BLUR}px)`,
+    ease: "power2.in",
+    duration: 0.5,
+  }, 0.5);
+
+  tl.to(b3, {
+    opacity: 1,
+    y: 0,
+    scale: BUBBLE_SCALE_ACTIVE,
+    filter: "blur(0px)",
+    ease: "power2.out",
+    duration: 0.5,
+  }, 0.5);
+
+  tl.to(chatStack, {
+    y: STACK_SHIFT_2,
+    ease: "none",
+    duration: 0.5,
+  }, 0.5);
 }
 
 /* ─────────────────────────────────────────────

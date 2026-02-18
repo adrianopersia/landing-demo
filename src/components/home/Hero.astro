@@ -1,12 +1,12 @@
 ---
-import backgroundHero from "../../assets/hero/Background hero.png";
-import mensaje1 from "../../assets/hero/mensaje1 hero.png";
-import mensaje2 from "../../assets/hero/mensaje 2 hero.png";
-import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
+import backgroundHero from "../../assets/hero/nuevo/Banner.png";
+import chat1 from "../../assets/hero/nuevo/Primer chat 1.png";
+import chat2 from "../../assets/hero/nuevo/Primer chat 2.png";
+import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
 ---
 
-<div id="home-hero" class="relative w-full h-screen">
-  <!-- Background Image (incluye el teléfono/mano) -->
+<div id="home-hero" class="relative w-full h-screen overflow-hidden">
+  <!-- Background Image (full block, static) -->
   <div class="absolute inset-0 z-0">
     <img
       src={backgroundHero.src}
@@ -30,7 +30,7 @@ import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
         </h1>
 
         <p class="text-white text-sm sm:text-base md:text-lg mb-6 max-w-4xl mx-auto font-light leading-relaxed">
-          La plataforma <strong class="font-semibold">post consulta</strong> que
+          La plataforma de <strong class="font-semibold">post consulta</strong> que
           conecta profesionales y pacientes de manera
           <strong class="font-semibold">segura, directa y confiable.</strong>
         </p>
@@ -52,54 +52,44 @@ import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
       </div>
     </div>
 
-    <!-- Spacer: empuja el chat viewport hacia la zona inferior (debajo del teléfono del fondo) -->
+    <!-- Spacer: phone visible area in background -->
     <div class="flex-1"></div>
-    <!-- Margen extra entre el teléfono del fondo y las burbujas -->
-    <div class="h-12 sm:h-16"></div>
 
-    <!--
-      Chat Viewport (MÁSCARA):
-      overflow-hidden recorta las burbujas para que no atraviesen el teléfono.
-      La altura define cuánta zona de chat se ve debajo del phone.
-    -->
+    <!-- Chat bubbles area -->
     <div
-      class="hero-chat-viewport relative w-full max-w-md mx-auto"
+      class="hero-chat-viewport relative w-full max-w-lg mx-auto px-4"
       data-chat-viewport
     >
-      <!--
-        Chat Stack: se mueve con translateY negativo vía GSAP
-        para simular scroll de conversación real.
-      -->
-      <div class="hero-chat-stack flex flex-col gap-3 px-4 mt-10" data-chat-stack>
+      <div class="hero-chat-stack flex flex-col gap-3 pt-15 pb-8" data-chat-stack>
         <!-- Bubble 1 — izquierda (doctor) -->
         <div class="hero-bubble flex justify-start" data-bubble="1">
           <img
-            src={mensaje1.src}
-            alt="Mensaje del doctor"
-            class="max-w-[75%] sm:max-w-[280px] drop-shadow-lg rounded-lg"
+            src={chat1.src}
+            alt="Hola Lucila! ¿Cómo venís con el postoperatorio? 12:44"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
           />
         </div>
         <!-- Bubble 2 — derecha (paciente) -->
         <div class="hero-bubble flex justify-end" data-bubble="2">
           <img
-            src={mensaje2.src}
-            alt="Respuesta del paciente"
-            class="max-w-[75%] sm:max-w-[280px] drop-shadow-lg rounded-lg"
+            src={chat2.src}
+            alt="Hola, doc. Bien, pero sigo con un poquito de dolor todavía. ¿Continúo con los analgésicos? 12:44"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
           />
         </div>
         <!-- Bubble 3 — izquierda (doctor) -->
         <div class="hero-bubble flex justify-start" data-bubble="3">
           <img
-            src={mensaje3.src}
-            alt="Mensaje del doctor"
-            class="max-w-[75%] sm:max-w-[280px] drop-shadow-lg rounded-lg"
+            src={chat3.src}
+            alt="Sí, seguí tomándolos para controlar las molestias. El lunes nos vemos en el consultorio. 12:47"
+            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
           />
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom gradient fade hacia la siguiente sección -->
+  <!-- Bottom gradient fade to next section -->
   <div
     class="absolute bottom-0 left-0 right-0 h-60 z-30 pointer-events-none"
     style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.4) 30%, rgba(235,235,235,0.9) 60%, #EBEBEB 100%);"
@@ -126,15 +116,10 @@ import mensaje3 from "../../assets/hero/mensaje 3 hero.png";
   }
 
   .hero-chat-viewport {
-    overflow: hidden;
-    /*
-      Altura de la zona visible del chat.
-      Ajustá este valor para mostrar más o menos burbujas.
-    */
-    height: 45vh;
+    height: 48vh;
   }
 
   .hero-bubble {
-    will-change: transform, opacity, filter;
+    will-change: transform, opacity;
   }
 </style>
