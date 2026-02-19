@@ -40,9 +40,10 @@ const testimonials = [
     Lo que dicen de nosotros
   </h2>
 
-  <!-- Swiper vertical -->
-  <div class="testimonials-swiper swiper mx-auto w-full max-w-[360px] px-4">
-    <div class="swiper-wrapper">
+  <!-- Swiper vertical con gradientes de fade -->
+  <div class="testimonials-wrap relative mx-auto w-full max-w-[360px] px-4">
+    <div class="testimonials-swiper swiper">
+      <div class="swiper-wrapper">
 
       {testimonials.map((t) => (
         <div class="swiper-slide testimonial-slide">
@@ -68,6 +69,7 @@ const testimonials = [
         </div>
       ))}
 
+      </div>
     </div>
   </div>
 
@@ -95,23 +97,48 @@ const testimonials = [
 </script>
 
 <style>
+  /* Wrapper con gradientes de fade arriba y abajo */
+  .testimonials-wrap {
+    position: relative;
+  }
+
+  .testimonials-wrap::before,
+  .testimonials-wrap::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 80px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .testimonials-wrap::before {
+    top: 0;
+    background: linear-gradient(to bottom 0%, transparent 100%);
+  }
+
+  .testimonials-wrap::after {
+    bottom: 0;
+    background: linear-gradient(to top, transparent 100%);
+  }
+
   /* Altura fija requerida para swiper vertical */
   .testimonials-swiper {
     height: 500px;
   }
 
-  /* Tamaño base de cada slide (auto para que tome el alto de su contenido) */
+  /* Tamaño base de cada slide */
   .testimonial-slide {
     height: auto !important;
     padding: 8px 0;
-    /* Estado INACTIVO */
     transform: scale(0.85);
-    opacity: 0.4;
+    opacity: 0.35;
     filter: blur(3px);
     transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
   }
 
-  /* Estado ACTIVO: foco central */
+  /* Estado ACTIVO */
   .testimonial-slide:global(.swiper-slide-active) {
     transform: scale(1);
     opacity: 1;
@@ -119,10 +146,10 @@ const testimonials = [
     z-index: 10;
   }
 
-  /* Slides adyacentes: intermedio */
+  /* Slides adyacentes */
   .testimonial-slide:global(.swiper-slide-prev),
   .testimonial-slide:global(.swiper-slide-next) {
-    opacity: 0.5;
+    opacity: 0.45;
     transform: scale(0.9);
     filter: blur(2px);
   }

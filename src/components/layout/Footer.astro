@@ -1,54 +1,68 @@
 ---
-import handFooter from "../../assets/footer/hand footer.png";
-import appStore from "../../assets/footer/appstore.png";
-import playStore from "../../assets/footer/playstore.png";
-import footerBg from "../../assets/footer/background footer.png";
+import footerBg from "../../assets/hero/nuevo/Pie de pagina.png";
+import phoneMockup from "../../assets/hero/nuevo/Mockup Pie de Pag.png";
+import googlePlay from "../../assets/hero/nuevo/Google Play.png";
+import appStoreImg from "../../assets/hero/nuevo/AppStore.png";
 ---
 
-<footer class="relative w-full">
-  <div class="footer-body relative z-10 overflow-visible pt-16 pb-10 px-6">
+<footer class="relative w-full overflow-visible z-20">
 
-    <!-- Background image -->
+  <!-- Contenedor principal -->
+  <div class="footer-body relative overflow-visible pt-10 pb-8 px-5">
+
+    <!-- Fondo -->
     <img
       src={footerBg.src}
       alt=""
       class="absolute inset-0 w-full h-full object-cover z-0"
     />
 
-    <!-- Contenido: texto + botones (izquierda) -->
-    <div class="relative z-20 mx-auto w-full max-w-[360px]">
+    <!-- Imagen del celular — sobresale hacia arriba -->
+    <img
+      src={phoneMockup.src}
+      alt="Mano sosteniendo teléfono con Dr Call"
+      class="footer-phone absolute z-10 pointer-events-none"
+    />
 
-      <p class="text-white text-md w-50 leading-tight mb-8" style="font-family: Poppins, sans-serif;">
+    <!-- Contenido: texto + badges -->
+    <div class="relative z-20 w-[55%]">
+
+      <p class="text-white text-sm leading-snug mb-5" style="font-family: Poppins, sans-serif;">
         La plataforma de post consulta que conecta profesionales con sus pacientes de manera
-        <em class="text-white italic font-semibold">segura, directa y confiable.</em>
+        <strong class="block mt-1 text-white font-bold uppercase text-base">SEGURA, DIRECTA Y CONFIABLE.</strong>
       </p>
 
-      <!-- Botones de tienda -->
-      <div class="flex gap-3">
-        <a href="#" class="block">
+      <!-- Badges de stores -->
+      <div class="flex gap-2">
+        <a href="#" class="block js-download-app">
           <img
-            src={playStore.src}
+            src={googlePlay.src}
             alt="Descargar en Google Play"
-            class="h-7 w-auto object-contain"
+            class="h-8 w-auto object-contain"
           />
         </a>
-        <a href="#" class="block">
+        <a href="#" class="block js-download-app">
           <img
-            src={appStore.src}
+            src={appStoreImg.src}
             alt="Descargar en App Store"
-            class="h-7 w-auto object-contain"
+            class="h-8 w-auto object-contain"
           />
         </a>
       </div>
+
     </div>
 
-    <!-- Mano con teléfono (sobresale del footer) z-30 -->
-    <img
-      src={handFooter.src}
-      alt="Mano sosteniendo teléfono con Dr Call"
-      class="absolute bottom-0 right-[-20px] z-30 h-[120%] w-auto max-w-none object-contain pointer-events-none"
-    />
-
   </div>
+
 </footer>
 
+<style>
+  .footer-phone {
+    right: -10px;
+    bottom: 0;
+    height: 110%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+  }
+</style>

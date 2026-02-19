@@ -1,33 +1,30 @@
 ---
-import slide1 from "../../assets/como funciona/slide 1.png";
-import slide2 from "../../assets/como funciona/slide 2.png";
-import slide3 from "../../assets/como funciona/slide 3.png";
+import slideDescarga from "../../assets/hero/nuevo/(Descarga) Con texto.png";
+import slideRegistrate from "../../assets/hero/nuevo/(Registrate) Con texto.png";
+import slideUsa from "../../assets/hero/nuevo/(Usá) Con texto.png";
 ---
 
-<section id="home-how-works" class="relative bg-[#EBEBEB] py-12 overflow-hidden">
+<section id="home-how-works" class="relative bg-[#EBEBEB] py-12">
 
   <!-- Título -->
   <h2 class="text-3xl font-bold text-center mb-8 px-4" style="color: #003C62; font-family: Poppins, sans-serif;">
     ¿Cómo funciona?
   </h2>
 
-  <!-- Swiper container -->
-  <div class="how-swiper swiper w-full overflow-hidden">
-    <div class="swiper-wrapper">
+  <!-- Embla: contenedor externo recorta los extremos -->
+  <div class="embla overflow-hidden" id="how-carousel">
+    <div class="embla__container flex">
 
-      <!-- Slide 1: Descargá -->
-      <div class="swiper-slide how-slide">
-        <img src={slide1.src} alt="Paso 1: Descargá" class="w-full h-auto" />
+      <div class="embla__slide how-slide">
+        <img src={slideDescarga.src} alt="Paso 1: Descargá" class="w-full h-auto" draggable="false" />
       </div>
 
-      <!-- Slide 2: Registrate -->
-      <div class="swiper-slide how-slide">
-        <img src={slide2.src} alt="Paso 2: Registrate" class="w-full h-auto" />
+      <div class="embla__slide how-slide">
+        <img src={slideRegistrate.src} alt="Paso 2: Registrate" class="w-full h-auto" draggable="false" />
       </div>
 
-      <!-- Slide 3: Usá -->
-      <div class="swiper-slide how-slide">
-        <img src={slide3.src} alt="Paso 3: Usá" class="w-full h-auto" />
+      <div class="embla__slide how-slide">
+        <img src={slideUsa.src} alt="Paso 3: Usá" class="w-full h-auto" draggable="false" />
       </div>
 
     </div>
@@ -36,45 +33,66 @@ import slide3 from "../../assets/como funciona/slide 3.png";
 </section>
 
 <script>
-  import Swiper from "swiper";
-  import "swiper/css";
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
 
-  new Swiper(".how-swiper", {
-    centeredSlides: true,
-    loop: true,
-    slidesPerView: "auto",
-    grabCursor: true,
-    speed: 400,
-  });
+  const node = document.getElementById("how-carousel");
+  if (node) {
+    const autoplay = Autoplay({
+      delay: 4500,
+      stopOnMouseEnter: true,
+      stopOnInteraction: false,
+    });
+
+    const embla = EmblaCarousel(node, {
+      loop: true,
+      align: "center",
+      containScroll: false,
+    }, [autoplay]);
+
+    function updateSlides() {
+      const slideNodes = embla.slideNodes();
+      const selected = embla.selectedScrollSnap();
+
+      slideNodes.forEach((slide, i) => {
+        if (i === selected) {
+          slide.classList.add("is-active");
+          slide.classList.remove("is-side");
+        } else {
+          slide.classList.remove("is-active");
+          slide.classList.add("is-side");
+        }
+      });
+    }
+
+    embla.on("select", updateSlides);
+    embla.on("init", updateSlides);
+  }
 </script>
 
 <style>
-  /* Clipear la sección entera para que nada sobresalga del viewport */
-  #home-how-works {
-    overflow: clip;
+  .embla {
+    max-width: 100%;
   }
 
-  /* Forzar overflow hidden sobre Swiper */
-  .how-swiper {
-    overflow: hidden !important;
-  }
-
-  /* Tamaño base de cada slide */
+  /* Slide base: lateral / inactivo */
   .how-slide {
-    width: 65%;
-    max-width: 300px;
-    /* Estado INACTIVO: reducido, borroso, semitransparente */
-    transform: scale(0.8);
-    opacity: 0.5;
-    filter: blur(4px);
-    transition: transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease;
+    flex: 0 0 70%;
+    min-width: 0;
+    padding: 0 8px;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transform: scale(0.82);
+    opacity: 0.4;
   }
 
-  /* Estado ACTIVO: foco central, nítido y grande */
-  .how-slide:global(.swiper-slide-active) {
+  /* Slide activo: centrado, nítido, con zoom */
+  .how-slide.is-active {
     transform: scale(1);
     opacity: 1;
-    filter: blur(0);
     z-index: 10;
+  }
+
+  .how-slide img {
+    border-radius: 16px;
   }
 </style>

@@ -302,27 +302,42 @@ export function initCardsReveal() {
     return;
   }
 
-  const dirMap: Record<string, { x: number; y: number }> = {
-    left: { x: -60, y: 0 },
-    right: { x: 60, y: 0 },
-  };
-
   cards.forEach((card) => {
     const dir = card.dataset.entrance ?? "left";
-    const offset = dirMap[dir] ?? { x: 0, y: 40 };
+    const xOffset = dir === "left" ? -60 : dir === "right" ? 60 : 0;
 
-    gsap.set(card, { opacity: 0, ...offset });
+    gsap.set(card, { opacity: 0, x: xOffset, y: 30 });
 
+    /* Cada card se anima con scrub acoplado al scroll */
     gsap.to(card, {
       opacity: 1,
       x: 0,
       y: 0,
-      duration: 0.8,
-      ease: "power3.out",
+      duration: 1,
+      ease: "power2.out",
       scrollTrigger: {
         trigger: card,
-        start: "top 85%",
-        toggleActions: "play none none none",
+        start: "top 90%",
+        end: "top 40%",
+        scrub: 1.5,
+      },
+    });
+
+    /* Stagger de elementos internos (título, subtítulo, párrafo, lista, CTA) */
+    const children = card.querySelectorAll<HTMLElement>("h3, p, ul, a");
+    gsap.set(children, { opacity: 0, y: 20 });
+
+    gsap.to(children, {
+      opacity: 1,
+      y: 0,
+      duration: 1.2,
+      stagger: 0.18,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: card,
+        start: "top 75%",
+        end: "top 35%",
+        scrub: 1.5,
       },
     });
   });
