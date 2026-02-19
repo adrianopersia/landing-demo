@@ -41,7 +41,7 @@ const testimonials = [
   </h2>
 
   <!-- Swiper vertical con gradientes de fade -->
-  <div class="testimonials-wrap relative mx-auto w-full max-w-[360px] px-4">
+  <div class="testimonials-wrap relative mx-auto w-full max-w-[360px] lg:max-w-[900px] px-4">
     <div class="testimonials-swiper swiper">
       <div class="swiper-wrapper">
 
@@ -77,22 +77,25 @@ const testimonials = [
 
 <script>
   import Swiper from "swiper";
-  import { Mousewheel } from "swiper/modules";
+  import { Mousewheel, Autoplay } from "swiper/modules";
   import "swiper/css";
 
+  const isDesktop = window.innerWidth >= 1024;
+
   new Swiper(".testimonials-swiper", {
-    direction: "vertical",
+    direction: isDesktop ? "horizontal" : "vertical",
     centeredSlides: true,
-    slidesPerView: "auto",
+    slidesPerView: isDesktop ? 3 : "auto",
     loop: true,
     grabCursor: true,
     speed: 500,
-    mousewheel: {
+    autoplay: isDesktop ? { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
+    mousewheel: isDesktop ? false : {
       forceToAxis: true,
       sensitivity: 0.8,
       releaseOnEdges: true,
     },
-    modules: [Mousewheel],
+    modules: [Mousewheel, Autoplay],
   });
 </script>
 
@@ -152,5 +155,40 @@ const testimonials = [
     opacity: 0.45;
     transform: scale(0.9);
     filter: blur(2px);
+  }
+
+  /* ── Desktop ── */
+  @media (min-width: 1024px) {
+    .testimonials-swiper {
+      height: auto;
+    }
+
+    .testimonial-slide {
+      height: auto !important;
+      padding: 0 8px;
+    }
+
+    /* Gradientes laterales en desktop */
+    .testimonials-wrap::before,
+    .testimonials-wrap::after {
+      top: 0;
+      
+      height: auto;
+      width: 120px;
+    }
+
+    .testimonials-wrap::before {
+      left: 0;
+      right: auto;
+      
+      background: linear-gradient(to right, transparent 100%);
+    }
+
+    .testimonials-wrap::after {
+      right: 0;
+      left: auto;
+      
+      background: linear-gradient(to left, transparent 100%);
+    }
   }
 </style>

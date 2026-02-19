@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Hero from "../components/home/Hero.astro";
+import AboutSection from "../components/home/AboutSection.astro";
+import HowItWorksSection from "../components/home/HowItWorksSection.astro";
+import InfoSectionWrapper from "../components/home/InfoSectionWrapper.astro";
+---
+
+<Layout title="Dr Call - Pacientes">
+  <Header />
+
+  <main>
+    <Hero />
+    <AboutSection />
+    <HowItWorksSection />
+    <InfoSectionWrapper />
+  </main>
+
+  <Footer />
+</Layout>

@@ -25,27 +25,27 @@ import appStoreImg from "../../assets/hero/nuevo/AppStore.png";
     />
 
     <!-- Contenido: texto + badges -->
-    <div class="relative z-20 w-[55%]">
+    <div class="relative z-20 w-[55%] lg:w-[45%] lg:ml-[5%]">
 
-      <p class="text-white text-sm leading-snug mb-5" style="font-family: Poppins, sans-serif;">
+      <p class="text-white text-sm lg:text-xl leading-snug lg:leading-snug mb-5 lg:mb-8" style="font-family: Poppins, sans-serif;">
         La plataforma de post consulta que conecta profesionales con sus pacientes de manera
-        <strong class="block mt-1 text-white font-bold uppercase text-base">SEGURA, DIRECTA Y CONFIABLE.</strong>
+        <strong class="block mt-1 text-white font-bold uppercase text-base lg:text-2xl">SEGURA, DIRECTA Y CONFIABLE.</strong>
       </p>
 
       <!-- Badges de stores -->
-      <div class="flex gap-2">
+      <div class="flex gap-2 lg:gap-4">
         <a href="#" class="block js-download-app">
           <img
             src={googlePlay.src}
             alt="Descargar en Google Play"
-            class="h-8 w-auto object-contain"
+            class="h-8 lg:h-14 w-auto object-contain"
           />
         </a>
         <a href="#" class="block js-download-app">
           <img
             src={appStoreImg.src}
             alt="Descargar en App Store"
-            class="h-8 w-auto object-contain"
+            class="h-8 lg:h-14 w-auto object-contain"
           />
         </a>
       </div>
@@ -64,5 +64,18 @@ import appStoreImg from "../../assets/hero/nuevo/AppStore.png";
     width: auto;
     max-width: none;
     object-fit: contain;
+  }
+
+  /* ── Desktop ── */
+  @media (min-width: 1024px) {
+    .footer-body {
+      padding-top: 4rem;
+      padding-bottom: 3rem;
+    }
+
+    .footer-phone {
+      right: 5%;
+      height: 135%;
+    }
   }
 </style>
