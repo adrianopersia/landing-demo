@@ -26,11 +26,11 @@ const BUBBLE_SCALE_FAR = 0.95;      // scale cuando ya quedó atrás
 const BUBBLE_OP_FAR = 0.55;         // opacity cuando ya quedó atrás
 
 /* ── Constantes Hero ── */
-const B3_INITIAL_OP = 0.55;         // opacity inicial bubble 3
-const B3_INITIAL_BLUR = 3;          // blur inicial bubble 3 (px)
-const B3_INITIAL_Y = 12;            // translateY inicial bubble 3
-const STACK_SHIFT_1 = -30;          // cuánto sube el stack en fase 2
-const STACK_SHIFT_2 = -60;          // cuánto sube el stack en fase 3
+const B3_INITIAL_OP = 0.2;         // opacity inicial bubble 3
+const B3_INITIAL_BLUR = 1;          // blur inicial bubble 3 (px)
+const B3_INITIAL_Y = 6;            // translateY inicial bubble 3
+const STACK_SHIFT_1 = -10;          // cuánto sube el stack en fase 2
+const STACK_SHIFT_2 = -20;          // cuánto sube el stack en fase 3
 const SCROLL_END = 1500;            // distancia de scroll total (px)
 
 export function initHeroChatScroll() {
@@ -341,6 +341,93 @@ export function initCardsReveal() {
       },
     });
   });
+}
+
+/* ─────────────────────────────────────────────
+   5. Hero – Chat loop autónomo (loop infinito, pause en off-viewport)
+   Selector: #hero-chat-loop
+     [data-loop-bubble="1|2|3"] → burbujas individuales
+   ───────────────────────────────────────────── */
+
+/* ── Constantes loop ── */
+const LOOP_TRANS    = 1.1;  // duración de cada transición (s)
+const LOOP_HOLD     = 2.8;  // tiempo que cada burbuja es "activa" (s)
+const LOOP_Y_ACTIVE =   0;  // Y burbuja en foco (px)
+const LOOP_Y_PEEK   = 160;  // Y preview difuminado — dentro del viewport expandido
+const LOOP_Y_ENTRY  = 285;  // Y fuera del viewport por abajo (reset/entry)
+const LOOP_Y_EXIT   = -170; // Y fuera del viewport por arriba (salida)
+/*
+ * ORDEN estricto durante cualquier transición:
+ *   b_saliente (0 → -170) < b_entrante (145 → 0) < b_nuevo_peek (285 → 145)
+ * → nunca se cruzan, sin superposición visual.
+ */
+
+export function initHeroChatLoop() {
+  const section = document.querySelector<HTMLElement>("#hero-chat-loop");
+  if (!section) return;
+
+  const b1 = section.querySelector<HTMLElement>('[data-loop-bubble="1"]');
+  const b2 = section.querySelector<HTMLElement>('[data-loop-bubble="2"]');
+  const b3 = section.querySelector<HTMLElement>('[data-loop-bubble="3"]');
+  if (!b1 || !b2 || !b3) return;
+
+  /* ── Reduced motion: CSS se encarga del layout estático ── */
+  if (prefersReducedMotion()) return;
+
+  /* ── Estado inicial: b1 activa, b2 en peek, b3 oculta ── */
+  gsap.set(b1, { y: LOOP_Y_ACTIVE, opacity: 1,    scale: 1.02, filter: "blur(0px)" });
+  gsap.set(b2, { y: LOOP_Y_PEEK,   opacity: 0.5,  scale: 0.95, filter: "blur(3px)" });
+  gsap.set(b3, { y: LOOP_Y_ENTRY,  opacity: 0,    scale: 0.90, filter: "blur(4px)" });
+
+  const ease = "power2.inOut";
+  const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease } });
+
+  /* ── HOLD A: b1 activa + b2 peek ── */
+  tl.to({}, { duration: LOOP_HOLD });
+
+  /* ── TRANSICIÓN A → B ──
+   *  b1 (0 → -170): sale por arriba
+   *  b2 (145 → 0): sube a activa
+   *  b3 (285 → 145): entra como nuevo peek
+   */
+  tl.to(b1, { y: LOOP_Y_EXIT,   opacity: 0,   scale: 0.90, filter: "blur(4px)", duration: LOOP_TRANS })
+    .to(b2, { y: LOOP_Y_ACTIVE, opacity: 1,   scale: 1.02, filter: "blur(0px)", duration: LOOP_TRANS }, "<")
+    .to(b3, { y: LOOP_Y_PEEK,   opacity: 0.5, scale: 0.95, filter: "blur(3px)", duration: LOOP_TRANS }, "<");
+  tl.set(b1, { y: LOOP_Y_ENTRY, opacity: 0, scale: 0.90 }); // reset invisible
+
+  /* ── HOLD B: b2 activa + b3 peek ── */
+  tl.to({}, { duration: LOOP_HOLD });
+
+  /* ── TRANSICIÓN B → C ── */
+  tl.to(b2, { y: LOOP_Y_EXIT,   opacity: 0,   scale: 0.90, filter: "blur(4px)", duration: LOOP_TRANS })
+    .to(b3, { y: LOOP_Y_ACTIVE, opacity: 1,   scale: 1.02, filter: "blur(0px)", duration: LOOP_TRANS }, "<")
+    .to(b1, { y: LOOP_Y_PEEK,   opacity: 0.5, scale: 0.95, filter: "blur(3px)", duration: LOOP_TRANS }, "<");
+  tl.set(b2, { y: LOOP_Y_ENTRY, opacity: 0, scale: 0.90 }); // reset invisible
+
+  /* ── HOLD C: b3 activa + b1 peek ── */
+  tl.to({}, { duration: LOOP_HOLD });
+
+  /* ── TRANSICIÓN C → A ── */
+  tl.to(b3, { y: LOOP_Y_EXIT,   opacity: 0,   scale: 0.90, filter: "blur(4px)", duration: LOOP_TRANS })
+    .to(b1, { y: LOOP_Y_ACTIVE, opacity: 1,   scale: 1.02, filter: "blur(0px)", duration: LOOP_TRANS }, "<")
+    .to(b2, { y: LOOP_Y_PEEK,   opacity: 0.5, scale: 0.95, filter: "blur(3px)", duration: LOOP_TRANS }, "<");
+  tl.set(b3, { y: LOOP_Y_ENTRY, opacity: 0, scale: 0.90 }); // reset para el loop
+
+  /* ── IntersectionObserver: pausa cuando el hero sale del viewport ── */
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          tl.resume();
+        } else {
+          tl.pause();
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  observer.observe(section);
+  /* La timeline empieza paused=true; el observer la reanuda si es visible */
 }
 
 /* ─────────────────────────────────────────────

@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 import db from "@astrojs/db";
-import node from "@astrojs/node";
+import vercel from "@astrojs/vercel";
 
 export default defineConfig({
   vite: {
@@ -11,8 +11,6 @@ export default defineConfig({
 
   integrations: [db()],
 
-  adapter: node({
-    mode: "standalone",
-  }),
-  output: 'server',
+  adapter: vercel(),
+  output: "server",
 });

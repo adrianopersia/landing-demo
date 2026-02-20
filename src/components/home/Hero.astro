@@ -1,8 +1,8 @@
 ---
 import backgroundHero from "../../assets/hero/nuevo/Banner.png";
-import chat1 from "../../assets/hero/nuevo/Primer chat 1.png";
-import chat2 from "../../assets/hero/nuevo/Primer chat 2.png";
-import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
+import bubble1  from "../../assets/home/mensaje1 hero.png";
+import bubble2  from "../../assets/home/mensaje 2 hero.png";
+import bubble3  from "../../assets/home/mensaje 3 hero.png";
 ---
 
 <div id="home-hero" class="relative w-full h-screen overflow-hidden">
@@ -11,7 +11,7 @@ import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
     <img
       src={backgroundHero.src}
       alt="Hero Background"
-      class="w-full h-full object-cover"
+      class="w-full h-full object-cover hero-bg-img"
     />
   </div>
 
@@ -22,7 +22,7 @@ import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
   <div class="relative z-20 w-full h-full flex flex-col">
 
     <!-- Texto + CTAs -->
-    <div class="flex flex-col items-center pt-6 px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center pt-16 px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl">
         <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4">
           La <strong class="font-bold">evolución</strong> de la<br />
@@ -52,37 +52,41 @@ import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
       </div>
     </div>
 
-    <!-- Spacer: phone visible area in background -->
+    <!-- Spacer: deja que el teléfono del fondo respire -->
     <div class="flex-1"></div>
 
-    <!-- Chat bubbles area -->
+    <!-- ─── Chat Animado (loop) ─── -->
     <div
-      class="hero-chat-viewport relative w-full max-w-lg mx-auto px-4"
-      data-chat-viewport
+      id="hero-chat-loop"
+      class="hero-chat-loop-viewport relative w-full pt-50 overflow-hidden h-80"
+      aria-label="Conversación de ejemplo en Dr Call"
     >
-      <div class="hero-chat-stack flex flex-col gap-3 pt-15 pb-8" data-chat-stack>
-        <!-- Bubble 1 — izquierda (doctor) -->
-        <div class="hero-bubble flex justify-start" data-bubble="1">
+      <div data-loop-stack class="hero-loop-stack relative">
+        <!-- Bubble 1 — izquierda (médico) -->
+        <div data-loop-bubble="1" class="hero-loop-bubble flex justify-start">
           <img
-            src={chat1.src}
-            alt="Hola Lucila! ¿Cómo venís con el postoperatorio? 12:44"
-            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
+            src={bubble1.src}
+            alt="Médico: ¿Cómo venís con el postoperatorio?"
+            class="max-w-[82%] drop-shadow-lg"
+            loading="eager"
           />
         </div>
         <!-- Bubble 2 — derecha (paciente) -->
-        <div class="hero-bubble flex justify-end" data-bubble="2">
+        <div data-loop-bubble="2" class="hero-loop-bubble flex justify-end">
           <img
-            src={chat2.src}
-            alt="Hola, doc. Bien, pero sigo con un poquito de dolor todavía. ¿Continúo con los analgésicos? 12:44"
-            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
+            src={bubble2.src}
+            alt="Paciente: Bien, pero sigo con un poco de dolor"
+            class="max-w-[82%] drop-shadow-lg"
+            loading="eager"
           />
         </div>
-        <!-- Bubble 3 — izquierda (doctor) -->
-        <div class="hero-bubble flex justify-start" data-bubble="3">
+        <!-- Bubble 3 — izquierda (médico) -->
+        <div data-loop-bubble="3" class="hero-loop-bubble flex justify-start">
           <img
-            src={chat3.src}
-            alt="Sí, seguí tomándolos para controlar las molestias. El lunes nos vemos en el consultorio. 12:47"
-            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
+            src={bubble3.src}
+            alt="Médico: Seguí con los analgésicos, el lunes nos vemos"
+            class="max-w-[82%] drop-shadow-lg"
+            loading="eager"
           />
         </div>
       </div>
@@ -91,17 +95,23 @@ import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
 
   <!-- Bottom gradient fade to next section -->
   <div
-    class="absolute bottom-0 left-0 right-0 h-60 z-30 pointer-events-none"
+    class="absolute bottom-0 left-0 right-0 h-20 z-30 pointer-events-none"
     style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.4) 30%, rgba(235,235,235,0.9) 60%, #EBEBEB 100%);"
   ></div>
 </div>
 
 <script>
-  import { initHeroChatScroll } from "../../lib/animations/gsap";
-  initHeroChatScroll();
+  import { initHeroChatLoop } from "../../lib/animations/gsap";
+  initHeroChatLoop();
 </script>
 
 <style>
+  /* Baja el fondo: scale previene gap arriba, translateY desplaza hacia abajo */
+  .hero-bg-img {
+    transform-origin: center center;
+    transform: scale(1.5) translateY(16%);
+  }
+
   .hero-gradient-overlay {
     height: 35vh;
     background: linear-gradient(
@@ -115,16 +125,53 @@ import chat3 from "../../assets/hero/nuevo/Primer chat 3.png";
     mix-blend-mode: multiply;
   }
 
-  .hero-chat-viewport {
-    height: 48vh;
+  /* ── Chat loop: viewport (clipping area) ── */
+  .hero-chat-loop-viewport {
+    /* fade arranca tarde — burbuja activa queda entera, peek se disuelve al final */
+    -webkit-mask-image: linear-gradient(to bottom, black 100%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 100%, transparent 100%);
   }
 
-  .hero-bubble {
+  /* Stack: referencia para los hijos absolutos */
+  .hero-loop-stack {
+    position: relative;
+    height: 100%;
+  }
+
+  /* Cada burbuja: absoluta — GSAP controla su Y */
+  .hero-loop-bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     will-change: transform, opacity;
+  }
+
+  /* Reduced motion: mostrar las 3 burbujas en flujo normal, sin animación */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-chat-loop-viewport {
+      
+      overflow: visible;
+    }
+    .hero-loop-bubble {
+      position: relative;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+    .hero-loop-bubble:last-child {
+      opacity: 0.55 !important;
+      filter: blur(2px) !important;
+    }
   }
 
   /* ── Desktop ── */
   @media (min-width: 1024px) {
+    .hero-chat-loop-viewport {
+      height: 420px;
+      max-width: 480px;
+    }
+
     #home-hero :global(img.w-full.h-full.object-cover) {
       object-position: center center;
     }
