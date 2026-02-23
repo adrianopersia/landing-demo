@@ -1,11 +1,11 @@
 ---
-import logoDrCall from "../../assets/que es/logo drcall que es.png";
+import logoDrCall     from "../../assets/que es/logo drcall que es.png";
 import telefonoGrande from "../../assets/hero/nuevo/Clip path group (1).png";
-import burbuja1 from "../../assets/hero/nuevo/Segundo chat 1.png";
-import burbuja2 from "../../assets/hero/nuevo/Segundo chat 2.png";
+import burbuja1       from "../../assets/hero/nuevo/Segundo chat 1.png";
+import burbuja2       from "../../assets/hero/nuevo/Segundo chat 2.png";
 ---
 
-<section id="home-what-is" class="relative lg:py-28 bg-[#EBEBEB]">
+<section id="home-what-is" class="relative lg:py-28 bg-[#EBEBEB] pt-10">
   <div class="mx-auto w-full max-w-screen-xl px-4">
 
     <!-- Encabezado -->
@@ -23,101 +23,118 @@ import burbuja2 from "../../assets/hero/nuevo/Segundo chat 2.png";
       </p>
     </div>
 
-    <!-- Mosaico con superposición (MOBILE FIRST) -->
-    <div class="relative mx-auto w-full max-w-[360px] px-4">
+    <!-- Layout: mobile apilado / desktop lado a lado -->
+    <div class="lg:flex lg:gap-12">
 
-      <!-- Grid superior: Cards A y B (cuadradas) -->
-      <div class="grid grid-cols-2 gap-4">
+      <!-- ── MOSAICO (izquierda en desktop) ── -->
+      <div class="lg:w-1/2 relative mx-auto w-full max-w-[360px] px-4 lg:max-w-none lg:px-0">
 
-        <!-- Card A: El consultorio en tu celular (azul oscuro) -->
+        <!-- Grid superior: Cards A y B (cuadradas) -->
+        <div class="grid grid-cols-2 gap-4">
+
+          <!-- Card A: El consultorio en tu celular (azul oscuro) -->
+          <div
+            data-entrance="left"
+            class="aspect-square bg-[#023B5F] text-white rounded-2xl shadow-md flex items-center justify-center p-4"
+          >
+            <h3 class="text-md font-bold leading-tight text-left">
+              El consultorio<br />en tu celular
+            </h3>
+          </div>
+
+          <!-- Card B: Logo watermark (turquesa) -->
+          <div
+            data-entrance="right"
+            class="aspect-square bg-[#53F1C3] rounded-2xl shadow-md relative overflow-hidden"
+          >
+            <img
+              src={logoDrCall.src}
+              alt="Dr Call Logo"
+              class="absolute inset-0 m-auto w-[70%] opacity-50 object-contain"
+            />
+            <div class="absolute inset-0 bg-black/10"></div>
+          </div>
+        </div>
+
+        <!-- Card C: Texto + Imagen (rectangular abajo) -->
         <div
-          data-entrance="left"
-          class="aspect-square bg-[#023B5F] text-white rounded-2xl shadow-md flex items-center justify-center p-4"
+          data-entrance="up"
+          class="relative mt-4 rounded-2xl bg-[#EBEBEB] min-h-[150px] pt-5 pb-5"
+          style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);"
         >
-          <h3 class="text-md font-bold leading-tight text-left">
-            El consultorio<br />en tu celular
-          </h3>
+          <img
+            src={telefonoGrande.src}
+            alt="Teléfono mostrando Dr Call"
+            class="pointer-events-none absolute bottom-0 w-[350px] object-contain drop-shadow-xl rounded-bl-2xl z-30"
+          />
+          <div class="absolute right-5 bottom-5 w-[100px] text-left font-bold leading-tight" style="color: #003C62; font-family: Poppins, sans-serif;">
+            <div>Seguro.</div>
+            <div>Profesional.</div>
+            <div>Ordenado.</div>
+          </div>
         </div>
+      </div>
 
-        <!-- Card B: Logo watermark (turquesa) con overlay para contraste -->
+      <!-- ── CHAT (derecha en desktop) ── -->
+      <div class="lg:w-1/2 mt-16 lg:mt-0 lg:flex lg:items-center">
         <div
-          data-entrance="right"
-          class="aspect-square bg-[#53F1C3] rounded-2xl shadow-md relative overflow-hidden"
+          class="aboutChat w-full max-w-lg mx-auto"
+          aria-label="Conversación de ejemplo en Dr Call"
         >
-          <!-- Logo centrado -->
-          <img
-            src={logoDrCall.src}
-            alt="Dr Call Logo"
-            class="absolute inset-0 m-auto w-[70%] opacity-50 object-contain"
-          />
-          <!-- Overlay para mejorar contraste -->
-          <div class="absolute inset-0 bg-black/10"></div>
+          <!-- Bubble 0 — derecha (paciente, enviado) -->
+          <div class="aboutChatBubble flex justify-end">
+            <img
+              src={burbuja1.src}
+              alt="Buen día! Doc, le hago una consulta. ¿Puedo hacer actividad física?"
+              class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
+              loading="eager"
+            />
+          </div>
+          <!-- Bubble 1 — izquierda (doctor, recibido) -->
+          <div class="aboutChatBubble flex justify-start">
+            <img
+              src={burbuja2.src}
+              alt="Hola Valentín, es muy importante que pase por lo menos 1 mes después de la cirugía."
+              class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
+              loading="eager"
+            />
+          </div>
         </div>
       </div>
 
-      <!-- Card C: Texto + Imagen (en flujo normal, SIN -mt) -->
-      <div
-        data-entrance="up"
-        class="relative mt-4 rounded-2xl bg-[#EBEBEB] min-h-[150px] pt-5 pb-5"
-        style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);"
-      >
-        <!-- Imagen anclada ABAJO-IZQUIERDA (sale hacia arriba) -->
-        <img
-          src={telefonoGrande.src}
-          alt="Teléfono mostrando Dr Call"
-          class="pointer-events-none absolute bottom-0 w-[350px] object-contain drop-shadow-xl rounded-bl-2xl z-30"
-        />
-
-        <!-- Texto ABAJO-DERECHA, alineado a la izquierda -->
-        <div class="absolute right-5 bottom-5 w-[100px] text-left font-bold leading-tight" style="color: #003C62; font-family: Poppins, sans-serif;">
-          <div>Seguro.</div>
-          <div>Profesional.</div>
-          <div>Ordenado.</div>
-        </div>
-      </div>
     </div>
-
-    <!-- Mini chat viewport (2 burbujas) -->
-    <div
-      class="what-is-chat-viewport relative w-full max-w-lg mx-auto mt-16"
-      data-what-is-chat-viewport
-    >
-      <div class="what-is-chat-stack flex flex-col gap-3 px-4" data-what-is-chat-stack>
-        <!-- Bubble 1 — derecha (paciente, enviado) -->
-        <div class="what-is-bubble flex justify-end" data-what-is-bubble="1">
-          <img
-            src={burbuja1.src}
-            alt="Buen día! Doc, le hago una consulta. ¿Puedo hacer actividad física? O cuanto debo esperar 9:49"
-            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
-          />
-        </div>
-        <!-- Bubble 2 — izquierda (doctor, recibido) -->
-        <div class="what-is-bubble flex justify-start" data-what-is-bubble="2">
-          <img
-            src={burbuja2.src}
-            alt="Hola Valentín, ¿Cómo estás? Es muy importante que pase por lo menos 1 mes después de la cirugía. 9:50"
-            class="max-w-[80%] sm:max-w-[320px] drop-shadow-lg"
-          />
-        </div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- Gradient fade hacia la siguiente sección -->
-  <div
-    class="absolute bottom-0 left-0 right-0 h-32 z-30 pointer-events-none"
-    style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.5) 50%, #EBEBEB 100%);"
-  ></div>
 </section>
 
 <script>
-  import { initBlock2Entrances } from "../../lib/animations/gsap";
+  import { initBlock2Entrances, layoutAboutChatBubbles, initAboutChat } from "../../lib/animations/gsap";
   initBlock2Entrances();
+  layoutAboutChatBubbles();
+  initAboutChat();
 </script>
 
 <style>
-  .what-is-bubble {
+  /* ── Chat stage: mismo patrón que .heroChat ── */
+  .aboutChat {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    min-height: 200px; /* JS sobreescribe con altura real */
+  }
+
+  /* ── Burbujas absolutas: GSAP anima opacity + y ── */
+  .aboutChatBubble {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0; /* JS setea top individual */
     will-change: transform, opacity;
+  }
+
+  /* ── Reduced motion: solo bubble0 visible ── */
+  @media (prefers-reduced-motion: reduce) {
+    .aboutChatBubble             { opacity: 0 !important; transform: none !important; }
+    .aboutChatBubble:first-child { opacity: 1 !important; }
   }
 </style>

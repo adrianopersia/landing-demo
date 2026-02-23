@@ -137,43 +137,29 @@ export function initHeroChatScroll() {
 }
 
 /* ─────────────────────────────────────────────
-   2. "¿Qué es Dr Call?" – Card entrances + Mini chat scroll
-   Selector: #home-what-is
-     [data-entrance="left|right|up"]          → 3 cards con entradas direccionales
-     [data-what-is-chat-stack]                → mini chat stack
-     [data-what-is-bubble="1|2"]              → burbujas del mini chat
+   2. "¿Qué es Dr Call?" – Mosaico card entrances
+   Selector: #home-what-is  [data-entrance="left|right|up"]
+   (Chat animado por initAboutChat / layoutAboutChatBubbles)
    ───────────────────────────────────────────── */
-
-/* ── Constantes mini chat "Qué es" ── */
-
 export function initBlock2Entrances() {
   const section = document.querySelector<HTMLElement>("#home-what-is");
   if (!section) return;
 
   const cards = section.querySelectorAll<HTMLElement>("[data-entrance]");
-  const chatStack = section.querySelector<HTMLElement>("[data-what-is-chat-stack]");
-  const b1 = section.querySelector<HTMLElement>('[data-what-is-bubble="1"]');
-  const b2 = section.querySelector<HTMLElement>('[data-what-is-bubble="2"]');
 
-  /* ── Accesibilidad: sin movimiento ── */
   if (prefersReducedMotion()) {
     cards.forEach((el) => gsap.set(el, { opacity: 1, x: 0, y: 0 }));
-    if (b1 && b2) {
-      gsap.set(b1, { opacity: 1, y: 0, scale: 1 });
-      gsap.set(b2, { opacity: 1, y: 0, scale: 1 });
-    }
     return;
   }
 
-  /* ── 1. Animación de entrada de cards (NO scrub, solo once) ── */
   const dirMap: Record<string, { x: number; y: number }> = {
-    left: { x: -80, y: 0 },
-    right: { x: 80, y: 0 },
-    up: { x: 0, y: 60 },
+    left:  { x: -60, y:  0 },
+    right: { x:  60, y:  0 },
+    up:    { x:   0, y: 60 },
   };
 
   cards.forEach((el, i) => {
-    const dir = el.dataset.entrance ?? "up";
+    const dir    = el.dataset.entrance ?? "up";
     const offset = dirMap[dir] ?? dirMap.up;
 
     gsap.set(el, { opacity: 0, ...offset });
@@ -182,62 +168,17 @@ export function initBlock2Entrances() {
       opacity: 1,
       x: 0,
       y: 0,
-      duration: 1,
-      delay: i * 0.15,
-      ease: "power2.out",
+      duration: 1.0,
+      delay: i * 0.2,
+      ease: "power3.out",
       scrollTrigger: {
         trigger: section,
-        start: "top 70%",
+        start: "top 75%",
         toggleActions: "play none none none",
+        once: true,
       },
     });
   });
-
-  /* ── 2. Mini chat con 2 burbujas (b1 visible, b2 difuminada) ── */
-  if (!chatStack || !b1 || !b2) return;
-
-  // Estado inicial: b1 visible, b2 con blur (igual que Hero)
-  gsap.set(b1, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" });
-  gsap.set(b2, { opacity: B3_INITIAL_OP, y: B3_INITIAL_Y, scale: 1, filter: `blur(${B3_INITIAL_BLUR}px)` });
-
-  const miniChatTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: chatStack,
-      start: "top 85%",
-      end: "+=600",
-      scrub: true,
-    },
-  });
-
-  /*
-   * Al scrollear:
-   * - Bubble 1 pierde foco y sale hacia arriba
-   * - Bubble 2 se vuelve nítida y gana scale activo
-   * - chatStack sube
-   */
-  miniChatTl.to(b1, {
-    opacity: 0,
-    y: -80,
-    scale: BUBBLE_SCALE_FAR,
-    filter: `blur(${B3_INITIAL_BLUR}px)`,
-    ease: "power2.in",
-    duration: 1,
-  }, 0);
-
-  miniChatTl.to(b2, {
-    opacity: 1,
-    y: 0,
-    scale: BUBBLE_SCALE_ACTIVE,
-    filter: "blur(0px)",
-    ease: "power2.out",
-    duration: 1,
-  }, 0);
-
-  miniChatTl.to(chatStack, {
-    y: -30,
-    ease: "none",
-    duration: 1,
-  }, 0);
 }
 
 /* ─────────────────────────────────────────────
@@ -353,7 +294,7 @@ export function initCardsReveal() {
 const LOOP_TRANS    = 1.1;  // duración de cada transición (s)
 const LOOP_HOLD     = 2.8;  // tiempo que cada burbuja es "activa" (s)
 const LOOP_Y_ACTIVE =   0;  // Y burbuja en foco (px)
-const LOOP_Y_PEEK   = 160;  // Y preview difuminado — dentro del viewport expandido
+const LOOP_Y_PEEK   =  80;  // Y preview difuminado — dentro del viewport expandido
 const LOOP_Y_ENTRY  = 285;  // Y fuera del viewport por abajo (reset/entry)
 const LOOP_Y_EXIT   = -170; // Y fuera del viewport por arriba (salida)
 /*
@@ -428,6 +369,138 @@ export function initHeroChatLoop() {
   );
   observer.observe(section);
   /* La timeline empieza paused=true; el observer la reanuda si es visible */
+}
+
+/* ─────────────────────────────────────────────
+   6 + 7. Chat layout + crossfade scrub — helpers compartidos
+   Usados por Hero (.heroChat / .heroChatBubble) y
+   About (.aboutChat / .aboutChatBubble).
+   ───────────────────────────────────────────── */
+
+/**
+ * Calcula `style.top` acumulado para cada burbuja (evita solapamiento).
+ * desktopBaseOffset: empuja todas las bubbles hacia abajo solo en desktop.
+ */
+function layoutChatBubbles(
+  stageSelector: string,
+  bubbleSelector: string,
+  desktopBaseOffset = 0,
+) {
+  const stage   = document.querySelector<HTMLElement>(stageSelector);
+  const bubbles = Array.from(document.querySelectorAll<HTMLElement>(bubbleSelector));
+
+  if (!stage || !bubbles.length) return;
+
+  const st: HTMLElement  = stage;
+  const bs: HTMLElement[] = bubbles;
+
+  /* GAP mirrors CSS clamp(18px, 3vw, 28px) */
+  const gap = () => Math.min(28, Math.max(18, window.innerWidth * 0.03));
+
+  function applyLayout() {
+    const g    = gap();
+    const base = window.innerWidth >= 1024 ? desktopBaseOffset : 0;
+    let cursor = base;
+
+    bs.forEach((b) => {
+      b.style.top = cursor + "px";
+      cursor += b.offsetHeight + g; /* offsetHeight ignores GSAP transforms */
+    });
+
+    st.style.height = cursor - g + "px"; /* top_last + h_last */
+    ScrollTrigger.refresh();
+  }
+
+  const imgs = Array.from(st.querySelectorAll<HTMLImageElement>("img"));
+
+  Promise.all(
+    imgs.map((img) =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise<void>((res) =>
+            img.addEventListener("load", () => res(), { once: true }),
+          ),
+    ),
+  ).then(() => {
+    applyLayout();
+
+    let raf = 0;
+    window.addEventListener(
+      "resize",
+      () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(applyLayout); },
+      { passive: true },
+    );
+  });
+}
+
+/** Hero: 20px base offset on desktop so b0 reads "above center" */
+export function layoutHeroChatBubbles() {
+  layoutChatBubbles(".heroChat", ".heroChatBubble", 20);
+}
+
+/** About: sin offset adicional */
+export function layoutAboutChatBubbles() {
+  layoutChatBubbles(".aboutChat", ".aboutChatBubble");
+}
+
+/**
+ * Crossfade scrub para N burbujas (2 ó 3) con el mismo patrón visual.
+ *   Paso A (siempre): b0 → past,  b1 → focus  [+ b2 → preview si existe]
+ *   Paso B (solo ≥3): b1 → past,  b2 → focus
+ * triggerSelector: el section que ancla el scroll (progress=0 al entrar).
+ */
+function initChatCrossfade(
+  stageSelector: string,
+  bubbleSelector: string,
+  triggerSelector: string,
+  scrollDistance: number,
+) {
+  const container = document.querySelector<HTMLElement>(stageSelector);
+  const bubbles   = Array.from(document.querySelectorAll<HTMLElement>(bubbleSelector));
+
+  if (!container || bubbles.length < 2) return;
+
+  if (prefersReducedMotion()) {
+    gsap.set(bubbles[0], { opacity: 1, y: 0, scale: 1 });
+    gsap.set(bubbles.slice(1), { opacity: 0 });
+    return;
+  }
+
+  /* Estado inicial */
+  gsap.set(bubbles[0], { opacity: 1,    y:  0, scale: 1    }); // activa
+  gsap.set(bubbles[1], { opacity: 0.25, y: 18, scale: 0.98 }); // preview siguiente
+  if (bubbles[2]) gsap.set(bubbles[2], { opacity: 0, y: 26, scale: 0.98 }); // oculta
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: triggerSelector,
+      start: "top top",   /* progress=0 cuando el section toca el top del viewport */
+      end: `+=${scrollDistance}`,
+      scrub: 0.8,
+    },
+  });
+
+  /* Paso A: b0 → past, b1 → focus */
+  tl.to(bubbles[0], { opacity: 0.35, y: -18, scale: 0.98, ease: "none", duration: 1 }, 0)
+    .to(bubbles[1], { opacity: 1,    y:   0, scale: 1,    ease: "none", duration: 1 }, 0);
+
+  if (bubbles[2]) {
+    /* Durante Paso A, b2 sube a preview */
+    tl.to(bubbles[2], { opacity: 0.25, y: 18,  scale: 0.98, ease: "none", duration: 1 }, 0);
+    /* Paso B: b1 → past, b2 → focus */
+    tl.to(bubbles[1], { opacity: 0.35, y: -18, scale: 0.98, ease: "none", duration: 1 }, 1)
+      .to(bubbles[2], { opacity: 1,    y:   0, scale: 1,    ease: "none", duration: 1 }, 1);
+  }
+}
+
+/** Hero (3 burbujas, 400px scroll) */
+export function initHeroChatSkew() {
+  initChatCrossfade(".heroChat", ".heroChatBubble", "#home-hero", 400);
+}
+
+/** About (2 burbujas, 250px scroll) */
+export function initAboutChat() {
+  initChatCrossfade(".aboutChat", ".aboutChatBubble", "#home-what-is", 250);
 }
 
 /* ─────────────────────────────────────────────

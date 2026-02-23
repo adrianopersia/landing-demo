@@ -1,179 +1,224 @@
 ---
-import backgroundHero from "../../assets/hero/nuevo/Banner.png";
+import backgroundHero    from "../../assets/hero/nuevo/Banner.png";
+import backgroundDesktop from "../../assets/home/Banner HOME.jpg";
 import bubble1  from "../../assets/home/mensaje1 hero.png";
 import bubble2  from "../../assets/home/mensaje 2 hero.png";
 import bubble3  from "../../assets/home/mensaje 3 hero.png";
 ---
 
-<div id="home-hero" class="relative w-full h-screen overflow-hidden">
-  <!-- Background Image (full block, static) -->
-  <div class="absolute inset-0 z-0">
+<!--
+  Hero — mobile-first.
+  MOBILE  : mobile bg · top gradient · text+CTAs · spacer (muestra teléfono del bg) · chat.
+  DESKTOP : desktop bg · solo overlay derecha→izquierda · contenido TODO a la derecha.
+-->
+<div id="home-hero" class="relative w-full min-h-screen">
+
+  <!-- ─── Backgrounds (overflow-hidden evita que la imagen mobile escale fuera) ─── -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
     <img
       src={backgroundHero.src}
-      alt="Hero Background"
-      class="w-full h-full object-cover hero-bg-img"
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover hero-bg-mobile"
+      loading="eager"
+    />
+    <img
+      src={backgroundDesktop.src}
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover hero-bg-desktop"
+      loading="eager"
     />
   </div>
 
-  <!-- Top Gradient Overlay -->
-  <div class="hero-gradient-overlay absolute top-0 left-0 right-0 z-10"></div>
+  <!-- ─── Top gradient (mobile only — hidden on desktop) ─── -->
+  <div class="hero-gradient-top absolute top-0 left-0 right-0 z-10"></div>
 
-  <!-- Content layer -->
-  <div class="relative z-20 w-full h-full flex flex-col">
+  <!-- ─── Right→left overlay (desktop only) ─── -->
+  <div class="hero-gradient-right absolute inset-0 z-10 pointer-events-none"></div>
 
-    <!-- Texto + CTAs -->
-    <div class="flex flex-col items-center pt-16 px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl">
-        <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4">
-          La <strong class="font-bold">evolución</strong> de la<br />
-          comunicación en <strong class="font-bold">salud!</strong>
-        </h1>
+  <!-- ─── Content ─── -->
+  <div class="relative z-20 w-full min-h-screen flex flex-col lg:flex-row">
 
-        <p class="text-white text-sm sm:text-base md:text-lg mb-6 max-w-4xl mx-auto font-light leading-relaxed">
-          La plataforma de <strong class="font-semibold">post consulta</strong> que
-          conecta profesionales y pacientes de manera
-          <strong class="font-semibold">segura, directa y confiable.</strong>
-        </p>
+    <!-- Desktop: mitad izquierda vacía — el teléfono del fondo queda como pieza principal -->
+    <div class="hidden lg:block lg:flex-1" aria-hidden="true"></div>
 
-        <div class="flex flex-row gap-4 justify-center items-center">
-          <a
-            href="#"
-            class="js-download-app inline-block bg-accent text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-accent/90 transition-all shadow-lg text-center text-sm"
-          >
-            Descarga la app
-          </a>
-          <a
-            href="#"
-            class="inline-block bg-white text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-white/90 transition-all shadow-lg text-center text-sm"
-          >
-            Conocé más
-          </a>
+    <!-- Bloque de contenido: full-width en mobile, mitad derecha en desktop -->
+    <div class="hero-content-block flex flex-col w-full lg:w-[50%] lg:justify-center lg:py-16 lg:pr-16">
+
+      <!-- ── Texto + CTAs ── -->
+      <div class="flex flex-col items-center pt-16 px-4 sm:px-6
+                  lg:pt-0 lg:px-0 lg:items-center">
+        <div class="text-center max-w-xl">
+
+          <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4">
+            La <strong class="font-bold">evolución</strong> de la<br />
+            comunicación en <strong class="font-bold">salud!</strong>
+          </h1>
+
+          <p class="text-white text-sm sm:text-base md:text-lg mb-6 font-light leading-relaxed">
+            La plataforma de <strong class="font-semibold">post consulta</strong> que
+            conecta profesionales y pacientes de manera
+            <strong class="font-semibold">segura, directa y confiable.</strong>
+          </p>
+
+          <div class="flex flex-row gap-4 justify-center items-center">
+            <a
+              href="#"
+              class="js-download-app inline-block bg-accent text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-accent/90 transition-all shadow-lg text-center text-sm"
+            >
+              Descarga la app
+            </a>
+            <a
+              href="#"
+              class="inline-block bg-white text-primary font-semibold py-2.5 px-6 rounded-full hover:bg-white/90 transition-all shadow-lg text-center text-sm"
+            >
+              Conocé más
+            </a>
+          </div>
+
         </div>
       </div>
-    </div>
 
-    <!-- Spacer: deja que el teléfono del fondo respire -->
-    <div class="flex-1"></div>
+      <!-- ── Spacer mobile: reserva espacio para el teléfono del fondo.
+           Usa vh (proporcional al viewport) para que funcione en cualquier pantalla.
+           El background tiene scale(1.5) translateY(16%): el teléfono ocupa
+           aprox. 30–80 % del viewport. Con 55vh de spacer el chat arranca a ~85vh.
+           Si el chat todavía solapa el teléfono, aumentar este valor. ── -->
+      <div class="flex-1 min-h-[65vh] lg:hidden" aria-hidden="true"></div>
 
-    <!-- ─── Chat Animado (loop) ─── -->
-    <div
-      id="hero-chat-loop"
-      class="hero-chat-loop-viewport relative w-full pt-50 overflow-hidden h-80"
-      aria-label="Conversación de ejemplo en Dr Call"
-    >
-      <div data-loop-stack class="hero-loop-stack relative">
-        <!-- Bubble 1 — izquierda (médico) -->
-        <div data-loop-bubble="1" class="hero-loop-bubble flex justify-start">
+      <!-- ── Chat: stage absoluto — burbujas se crossfadean con scroll ── -->
+      <div
+        class="heroChat"
+        aria-label="Conversación de ejemplo en Dr Call"
+      >
+        <!-- Bubble 0 — izquierda (médico) -->
+        <div class="heroChatBubble flex justify-start">
           <img
             src={bubble1.src}
             alt="Médico: ¿Cómo venís con el postoperatorio?"
-            class="max-w-[82%] drop-shadow-lg"
+            class="max-w-[88%] h-auto drop-shadow-lg"
             loading="eager"
           />
         </div>
-        <!-- Bubble 2 — derecha (paciente) -->
-        <div data-loop-bubble="2" class="hero-loop-bubble flex justify-end">
+        <!-- Bubble 1 — derecha (paciente) -->
+        <div class="heroChatBubble flex justify-end">
           <img
             src={bubble2.src}
             alt="Paciente: Bien, pero sigo con un poco de dolor"
-            class="max-w-[82%] drop-shadow-lg"
+            class="max-w-[88%] h-auto drop-shadow-lg"
             loading="eager"
           />
         </div>
-        <!-- Bubble 3 — izquierda (médico) -->
-        <div data-loop-bubble="3" class="hero-loop-bubble flex justify-start">
+        <!-- Bubble 2 — izquierda (médico) -->
+        <div class="heroChatBubble flex justify-start">
           <img
             src={bubble3.src}
             alt="Médico: Seguí con los analgésicos, el lunes nos vemos"
-            class="max-w-[82%] drop-shadow-lg"
+            class="max-w-[88%] h-auto drop-shadow-lg"
             loading="eager"
           />
         </div>
       </div>
+
     </div>
   </div>
 
-  <!-- Bottom gradient fade to next section -->
+  <!-- ─── Bottom gradient fade to next section ─── -->
   <div
-    class="absolute bottom-0 left-0 right-0 h-20 z-30 pointer-events-none"
+    class="absolute bottom-0 left-0 right-0 h-180 lg:h-24 z-10 pointer-events-none"
     style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.4) 30%, rgba(235,235,235,0.9) 60%, #EBEBEB 100%);"
   ></div>
 </div>
 
 <script>
-  import { initHeroChatLoop } from "../../lib/animations/gsap";
-  initHeroChatLoop();
+  import { layoutHeroChatBubbles, initHeroChatSkew } from "../../lib/animations/gsap";
+  layoutHeroChatBubbles();
+  initHeroChatSkew();
 </script>
 
 <style>
-  /* Baja el fondo: scale previene gap arriba, translateY desplaza hacia abajo */
-  .hero-bg-img {
+  /* ─── Mobile background: escala + baja el teléfono hacia el centro ─── */
+  .hero-bg-mobile {
     transform-origin: center center;
-    transform: scale(1.5) translateY(16%);
+    transform: scale(1.2) translateY(5%);
   }
 
-  .hero-gradient-overlay {
+  /* Desktop background: oculto en mobile */
+  .hero-bg-desktop {
+    display: none;
+  }
+
+  /* ─── Top gradient: solo mobile ─── */
+  .hero-gradient-top {
     height: 35vh;
     background: linear-gradient(
-      rgba(0, 74, 105, 0.7) 17%,
+      rgba(0, 74, 105, 0.7)  17%,
       rgba(0, 112, 124, 0.7) 42%,
       rgba(0, 176, 157, 0.7) 72%,
       rgba(0, 229, 192, 0.5) 90%,
-      rgba(0, 229, 192, 0) 100%
+      rgba(0, 229, 192, 0)   100%
     );
     pointer-events: none;
     mix-blend-mode: multiply;
   }
 
-  /* ── Chat loop: viewport (clipping area) ── */
-  .hero-chat-loop-viewport {
-    /* fade arranca tarde — burbuja activa queda entera, peek se disuelve al final */
-    -webkit-mask-image: linear-gradient(to bottom, black 100%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 100%, transparent 100%);
+  /* ─── Right→left overlay: oculto en mobile ─── */
+  .hero-gradient-right {
+    display: none;
   }
 
-  /* Stack: referencia para los hijos absolutos */
-  .hero-loop-stack {
+  /* ─── Chat stage: JS setea height exacta tras medir; min-height como fallback ─── */
+  .heroChat {
     position: relative;
-    height: 100%;
+    overflow: visible;
+    width: 100%;
+    min-height: 200px; /* fallback no-JS */
   }
 
-  /* Cada burbuja: absoluta — GSAP controla su Y */
-  .hero-loop-bubble {
+  /* ─── Individual bubble: top lo calcula layoutHeroChatBubbles() en JS ─── */
+  .heroChatBubble {
     position: absolute;
-    top: 0;
     left: 0;
     right: 0;
+    top: 0; /* sobreescrito por inline style en JS */
     will-change: transform, opacity;
   }
 
-  /* Reduced motion: mostrar las 3 burbujas en flujo normal, sin animación */
+  /* ─── Reduced motion: solo bubble0 visible, sin transforms ─── */
   @media (prefers-reduced-motion: reduce) {
-    .hero-chat-loop-viewport {
-      
-      overflow: visible;
-    }
-    .hero-loop-bubble {
-      position: relative;
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
-    .hero-loop-bubble:last-child {
-      opacity: 0.55 !important;
-      filter: blur(2px) !important;
-    }
+    .heroChatBubble                { opacity: 0 !important; transform: none !important; }
+    .heroChatBubble:first-child    { opacity: 1 !important; }
   }
 
-  /* ── Desktop ── */
+  /* ═══════════════════════════════════════════
+     DESKTOP (≥ 1024px)
+  ═══════════════════════════════════════════ */
   @media (min-width: 1024px) {
-    .hero-chat-loop-viewport {
-      height: 420px;
-      max-width: 480px;
+
+    /* Background: cambia al desktop */
+    .hero-bg-mobile  { display: none; }
+    .hero-bg-desktop { display: block; }
+
+    /* Top gradient: OCULTO en desktop */
+    .hero-gradient-top { display: none; }
+
+    /* Overlay derecha→izquierda: oscurece la mitad derecha donde está el texto.
+       Ajustar opacidad si el contraste del texto no es suficiente. */
+    .hero-gradient-right {
+      display: block;
+      background: linear-gradient(
+        to right,
+        transparent               40%,
+        rgba(0, 74, 105, 0.78)    75%,
+        rgba(0, 74, 105, 0.92)   100%
+      );
     }
 
-    #home-hero :global(img.w-full.h-full.object-cover) {
-      object-position: center center;
+    /* Chat: centrado en la columna derecha, ancho razonable */
+    .heroChat {
+      max-width: 420px;
+      margin: 24px auto 0;
     }
   }
 </style>
