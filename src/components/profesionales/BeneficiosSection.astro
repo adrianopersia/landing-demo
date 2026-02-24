@@ -1,0 +1,137 @@
+---
+import benef1 from "../../assets/profesionales/Benef 1 (Con texto).png";
+import benef2 from "../../assets/profesionales/Benef 2 (Con texto).png";
+import benef3 from "../../assets/profesionales/Benef 3 (Con texto).png";
+
+import mockIzq from "../../assets/profesionales/Mockup izq.png";
+import mockMedio from "../../assets/profesionales/Mockup medio.png";
+import mockDer from "../../assets/profesionales/Mockup der.png";
+---
+
+<section
+  id="pro-beneficios"
+  class="relative py-20 lg:py-28 overflow-hidden z-10 w-full"
+>
+  <!-- CAPA DE FONDO SUPERIOR PARA BLENDEO -->
+  <!-- Esto asume que el contenedor global tiene el gradiente cyans/verdes, pero para aislar este componente, le pondremos la base sólida turquesa y un pseudo-elemento de degrade si hiciera falta. 
+       El diseño original muestra un fondo cyan sólido (#53F1C4). -->
+
+  <div class="mx-auto w-full max-w-screen-xl px-4 flex flex-col items-center">
+    <!-- TÍTULO -->
+    <h2
+      class="text-4xl lg:text-5xl font-bold text-white mb-16 lg:mb-20 text-center"
+      style="font-family: Poppins, sans-serif;"
+    >
+      Beneficios
+    </h2>
+
+    <!-- CONTENEDOR FLEX: Apilado en mobile, Lado a lado en Desktop -->
+    <div
+      class="flex flex-col lg:flex-row lg:items-center lg:justify-between w-full lg:gap-12"
+    >
+      <!-- CARDS DE BENEFICIOS (Columna Izquierda en Desktop) -->
+      <div
+        class="flex flex-col gap-6 w-full lg:w-5/12 max-w-xl lg:max-w-[380px] mx-auto lg:mx-0 mb-16 lg:mb-0 z-10"
+      >
+        <!-- Card 1: Entra por izquierda -->
+        <div
+          class="benef-card will-change-transform opacity-0"
+          data-direction="-1"
+        >
+          <img
+            src={benef1.src}
+            alt="Beneficio 1: Gestión de tiempo"
+            class="w-full drop-shadow-md rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Card 2: Entra por derecha -->
+        <div
+          class="benef-card will-change-transform opacity-0"
+          data-direction="1"
+        >
+          <img
+            src={benef2.src}
+            alt="Beneficio 2: Separa tu vida personal"
+            class="w-full drop-shadow-md rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Card 3: Entra por izquierda -->
+        <div
+          class="benef-card will-change-transform opacity-0"
+          data-direction="-1"
+        >
+          <img
+            src={benef3.src}
+            alt="Beneficio 3: Profesionaliza tu práctica"
+            class="w-full drop-shadow-md rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- GRUPO DE MOCKUPS (Columna Derecha en Desktop) -->
+      <!-- El wrapper relativo ancla las tres imágenes -->
+      <div
+        class="relative w-full lg:w-1/2 max-w-lg h-[400px] sm:h-[500px] lg:h-[600px] mx-auto flex justify-center items-end pointer-events-none z-20"
+      >
+        <!-- Celular Izquierdo -->
+        <img
+          src={mockIzq.src}
+          alt="Mockup izquierdo Dr Call"
+          class="pro-mockup absolute left-0 bottom-0 w-[40%] md:w-[35%] object-contain drop-shadow-xl"
+          style="z-index: 1;"
+          loading="lazy"
+        />
+
+        <!-- Celular Derecho -->
+        <img
+          src={mockDer.src}
+          alt="Mockup derecho Dr Call"
+          class="pro-mockup absolute right-0 bottom-0 w-[40%] md:w-[35%] object-contain drop-shadow-xl"
+          style="z-index: 2;"
+          loading="lazy"
+        />
+
+        <!-- Celular Central (Principal, más grande y al frente) -->
+        <img
+          src={mockMedio.src}
+          alt="Mockup central Dr Call"
+          class="pro-mockup-center absolute bottom-0 w-[50%] lg:w-[48%] object-contain drop-shadow-2xl translate-y-8"
+          style="z-index: 3;"
+          loading="lazy"
+        />
+      </div>
+    </div>
+    <!-- / CONTENEDOR FLEX -->
+  </div>
+</section>
+
+<script>
+  import {
+    initProBeneficiosEntrances,
+    initProMockupsAnimation,
+  } from "../../lib/animations/gsap";
+  initProBeneficiosEntrances();
+  initProMockupsAnimation();
+</script>
+
+<style>
+  /* Fix temporal o permanente para asegurar que los mockups no estiren el width global */
+  #pro-beneficios {
+    contain: paint;
+  }
+
+  /* Fallback para reduces motion */
+  @media (prefers-reduced-motion: reduce) {
+    .benef-card,
+    .pro-mockup,
+    .pro-mockup-center {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>

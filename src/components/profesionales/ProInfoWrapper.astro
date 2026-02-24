@@ -1,0 +1,41 @@
+---
+import backgroundCompartido from "../../assets/info-section/background compartido.png";
+import BeneficiosSection from "./BeneficiosSection.astro";
+import TestimoniosSection from "../home/TestimonialsSection.astro";
+---
+
+<div class="relative w-full overflow-hidden bg-[#EBEBEB]">
+  <!-- BACKGROUND COMPARTIDO -->
+  <div class="absolute inset-0 z-0">
+    <!-- Transición gris → transparente para tapar el blanco de la imagen superior -->
+    <div
+      class="absolute top-0 left-0 right-0 h-[150px] z-1 pointer-events-none"
+      style="background: linear-gradient(180deg, #EBEBEB 0%, transparent 100%);"
+    >
+    </div>
+    <img
+      src={backgroundCompartido.src}
+      alt="Fondo onda celeste Dr Call"
+      aria-hidden="true"
+      class="w-full h-full object-cover object-bottom"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- COMPONENTES APILADOS SOBRE EL FONDO -->
+  <div class="relative z-10 w-full">
+    <!-- Sección 1: Beneficios y mockups (Ahora con fondo transparente interno) -->
+    <BeneficiosSection />
+
+    <!-- Sección 2: Testimonios (Como es igual a Home, lo reutilizamos) -->
+    <!-- En testimonios.astro el bg también es transparente por defecto -->
+    <TestimoniosSection />
+  </div>
+
+  <!-- ── Gradient Overlay at Bottom (Suaviza paso al Footer si hace falta) ── -->
+  <div
+    class="absolute bottom-0 left-0 right-0 h-48 lg:h-80 z-1 pointer-events-none"
+    style="background: linear-gradient(to top, #EBEBEB 5%, transparent 100%);"
+  >
+  </div>
+</div>

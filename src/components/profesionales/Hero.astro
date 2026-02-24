@@ -1,0 +1,224 @@
+---
+import backgroundHero from "../../assets/profesionales/Banner.png";
+import backgroundDesktop from "../../assets/profesionales/Banner PROFESIONAL.jpg";
+import bubble1 from "../../assets/profesionales/Primer chat 1.png";
+import bubble2 from "../../assets/profesionales/Primer chat 2.png";
+---
+
+<!--
+  Hero — mobile-first.
+  MOBILE  : mobile bg · top gradient · text+CTAs · spacer (muestra teléfono del bg) · chat.
+  DESKTOP : desktop bg · solo overlay derecha→izquierda · contenido TODO a la derecha.
+-->
+<div id="pro-hero" class="relative w-full min-h-screen">
+  <!-- ─── Backgrounds (overflow-hidden evita que la imagen mobile escale fuera) ─── -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <img
+      src={backgroundHero.src}
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover object-top hero-bg-mobile"
+      loading="eager"
+    />
+    <img
+      src={backgroundDesktop.src}
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover object-top hero-bg-desktop"
+      loading="eager"
+    />
+  </div>
+
+  <!-- ─── Top gradient (mobile only — hidden on desktop) ─── -->
+  <div class="hero-gradient-top absolute top-0 left-0 right-0 z-10"></div>
+
+  <!-- ─── Right→left overlay (desktop only) ─── -->
+  <div class="hero-gradient-right absolute inset-0 z-10 pointer-events-none">
+  </div>
+
+  <!-- ─── Content ─── -->
+  <div class="relative z-20 w-full min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop: mitad izquierda vacía — el teléfono del fondo queda como pieza principal -->
+    <div class="hidden lg:block lg:flex-1" aria-hidden="true"></div>
+
+    <!-- Bloque de contenido: full-width en mobile, mitad derecha en desktop -->
+    <div
+      class="hero-content-block flex flex-col w-full lg:w-[50%] lg:justify-center lg:py-16 lg:pr-16"
+    >
+      <!-- ── Texto + CTAs ── -->
+      <div
+        class="flex flex-col items-center pt-24 px-4 sm:px-6 lg:pt-0 lg:px-0 lg:items-center"
+      >
+        <div class="text-center max-w-xl">
+          <h1
+            class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-4"
+          >
+            El chat que transforma la
+            <strong class="font-bold">comunicación en salud</strong>
+          </h1>
+
+          <p
+            class="text-white text-sm sm:text-base md:text-lg mb-8 font-light leading-relaxed"
+          >
+            Una plataforma de <strong class="font-bold">post consulta</strong> pensada
+            para conectar profesionales y pacientes de <strong class="font-bold"
+              >forma segura, directa y confiable</strong
+            >
+          </p>
+
+          <div class="flex flex-row gap-4 justify-center items-center">
+            <a
+              href="#"
+              class="js-download-app inline-block bg-[#00E0C6] text-[#0B2132] font-semibold py-2.5 px-6 rounded-full hover:bg-[#00E0C6]/90 transition-all shadow-lg text-center text-sm"
+            >
+              Descargá la App
+            </a>
+            <a
+              href="#"
+              class="inline-block bg-white text-[#0B2132] font-semibold py-2.5 px-6 rounded-full hover:bg-white/90 transition-all shadow-lg text-center text-sm"
+            >
+              Conocé más
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Spacer mobile: reserva espacio para el teléfono del fondo. ── -->
+      <!-- Como aqui el teléfono viene embebido mas abajo, incrementamos flex para margin inferior ── -->
+      <div class="flex-1 min-h-[45vh] lg:hidden" aria-hidden="true"></div>
+
+      <!-- ── Chat: stage absoluto — burbujas se crossfadean con scroll ── -->
+      <div class="heroChat" aria-label="Conversación de ejemplo en Dr Call">
+        <!-- Bubble 0 — derecha (profesional/paciente) -->
+        <div class="heroChatBubble flex justify-end">
+          <img
+            src={bubble1.src}
+            alt="Buenas noches Doc..."
+            class="max-w-[85%] h-auto drop-shadow-md rounded-2xl"
+            loading="eager"
+          />
+        </div>
+        <!-- Bubble 1 — izquierda (profesional) -->
+        <div class="heroChatBubble flex justify-start">
+          <img
+            src={bubble2.src}
+            alt="Buenas noches Mariana..."
+            class="max-w-[85%] h-auto drop-shadow-md rounded-2xl"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Bottom gradient fade to next section ─── -->
+  <div
+    class="absolute bottom-0 left-0 right-0 h-150 lg:h-32 z-10 pointer-events-none"
+    style="background: linear-gradient(to bottom, transparent 0%, rgba(235,235,235,0.7) 60%, #EBEBEB 100%);"
+  >
+  </div>
+</div>
+
+<script>
+  import {
+    layoutProHeroChatBubbles,
+    initProHeroChatSkew,
+  } from "../../lib/animations/gsap";
+  layoutProHeroChatBubbles();
+  initProHeroChatSkew();
+</script>
+
+<style>
+  /* ─── Mobile background: escala + baja el teléfono hacia el centro ─── */
+  .hero-bg-mobile {
+    transform-origin: center center;
+  }
+
+  /* Desktop background: oculto en mobile */
+  .hero-bg-desktop {
+    display: none;
+  }
+
+  /* ─── Top gradient: solo mobile ─── */
+  .hero-gradient-top {
+    height: 35vh;
+    background: linear-gradient(
+      rgba(0, 74, 105, 0.7) 17%,
+      rgba(0, 112, 124, 0.7) 42%,
+      rgba(0, 176, 157, 0.7) 72%,
+      rgba(0, 229, 192, 0.5) 90%,
+      rgba(0, 229, 192, 0) 100%
+    );
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* ─── Right→left overlay: oculto en mobile ─── */
+  .hero-gradient-right {
+    display: none;
+  }
+
+  /* ─── Chat stage: JS setea height exacta tras medir; min-height como fallback ─── */
+  .heroChat {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    min-height: 200px; /* fallback no-JS */
+  }
+
+  /* ─── Individual bubble: top lo calcula layoutHeroChatBubbles() en JS ─── */
+  .heroChatBubble {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0; /* sobreescrito por inline style en JS */
+    will-change: transform, opacity;
+  }
+
+  /* ─── Reduced motion: solo bubble0 visible, sin transforms ─── */
+  @media (prefers-reduced-motion: reduce) {
+    .heroChatBubble {
+      opacity: 0 !important;
+      transform: none !important;
+    }
+    .heroChatBubble:first-child {
+      opacity: 1 !important;
+    }
+  }
+
+  /* ═══════════════════════════════════════════
+     DESKTOP (≥ 1024px)
+  ═══════════════════════════════════════════ */
+  @media (min-width: 1024px) {
+    /* Background: cambia al desktop */
+    .hero-bg-mobile {
+      display: none;
+    }
+    .hero-bg-desktop {
+      display: block;
+    }
+
+    /* Top gradient: OCULTO en desktop */
+    .hero-gradient-top {
+      display: none;
+    }
+
+    /* Overlay derecha→izquierda: oscurece la mitad derecha donde está el texto.
+       Ajustar opacidad si el contraste del texto no es suficiente. */
+    .hero-gradient-right {
+      display: block;
+      background: linear-gradient(
+        to right,
+        transparent 40%,
+        rgba(0, 74, 105, 0.78) 75%,
+        rgba(0, 74, 105, 0.92) 100%
+      );
+    }
+
+    /* Chat: centrado en la columna derecha, ancho razonable */
+    .heroChat {
+      max-width: 420px;
+      margin: 24px auto 0;
+    }
+  }
+</style>

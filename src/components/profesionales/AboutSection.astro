@@ -1,0 +1,166 @@
+---
+import logoDrCall from "../../assets/que es/logo drcall que es.png";
+import telefonoGrande from "../../assets/profesionales/Clip path group (2).png";
+import burbuja1 from "../../assets/profesionales/Segundo chat 1.png";
+import burbuja2 from "../../assets/profesionales/Segundo chat 2.png";
+---
+
+<section id="home-what-is" class="relative lg:py-28 bg-[#EBEBEB] pt-10">
+  <div class="mx-auto w-full max-w-screen-xl px-4">
+    <!-- Encabezado -->
+    <div class="text-left mb-16 lg:mb-20">
+      <h2
+        class="text-3xl lg:text-4xl font-bold mb-6"
+        style="color: #003C62; font-family: Poppins, sans-serif;"
+      >
+        ¿Qué es Dr.Call?
+      </h2>
+      <p
+        class="text-2xl lg:text-2xl mb-6"
+        style="color: #003C62; font-family: Poppins, sans-serif;"
+      >
+        El chat que transforma la <br />
+        <strong class="font-bold">comunicación en salud</strong>
+      </p>
+      <p
+        class="text-base lg:text-lg leading-relaxed"
+        style="color: #003C62; font-family: Poppins, sans-serif;"
+      >
+        Crea un entorno digital <strong class="font-bold"
+          >seguro y organizado</strong
+        > que reemplaza el WhatsApp personal y unifica la <strong
+          class="font-bold"
+          >comunicación entre profesionales y pacientes, brindándole claridad y
+          trazabilidad.</strong
+        >
+      </p>
+    </div>
+
+    <!-- Layout: mobile apilado / desktop lado a lado -->
+    <div class="lg:flex lg:gap-12">
+      <!-- ── MOSAICO (izquierda en desktop) ── -->
+      <div
+        class="lg:w-1/2 relative mx-auto w-full max-w-[360px] px-4 lg:max-w-none lg:px-0"
+      >
+        <!-- Grid superior: Cards A y B (cuadradas) -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Card A: El consultorio en tu celular (azul oscuro) -->
+          <div
+            data-entrance="left"
+            class="aspect-square bg-[#023B5F] text-white rounded-2xl shadow-md flex items-center justify-center p-4"
+          >
+            <h3 class="text-md font-bold leading-tight text-left">
+              El consultorio<br />en tu celular
+            </h3>
+          </div>
+
+          <!-- Card B: Logo watermark (turquesa) -->
+          <div
+            data-entrance="right"
+            class="aspect-square bg-[#53F1C3] rounded-2xl shadow-md relative overflow-hidden"
+          >
+            <img
+              src={logoDrCall.src}
+              alt="Dr Call Logo"
+              class="absolute inset-0 m-auto w-[70%] opacity-50 object-contain"
+            />
+            <div class="absolute inset-0 bg-black/10"></div>
+          </div>
+        </div>
+
+        <!-- Card C: Texto + Imagen (rectangular abajo) -->
+        <div
+          data-entrance="up"
+          class="relative mt-4 rounded-2xl bg-[#EBEBEB] min-h-[150px] pt-5 pb-5"
+          style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);"
+        >
+          <img
+            src={telefonoGrande.src}
+            alt="Teléfono mostrando Dr Call"
+            class="pointer-events-none absolute bottom-0 w-[350px] object-contain drop-shadow-xl rounded-bl-2xl z-30"
+          />
+          <div
+            class="absolute right-5 bottom-5 w-[100px] text-left font-bold leading-tight"
+            style="color: #003C62; font-family: Poppins, sans-serif;"
+          >
+            <div>Seguro.</div>
+            <div>Profesional.</div>
+            <div>Ordenado.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHAT (derecha en desktop) ── -->
+      <div
+        class="lg:w-1/2 mt-12 lg:mt-0 lg:flex lg:flex-col lg:justify-center relative z-20"
+      >
+        <!-- Contenedor del chat con IDs / clases para el GSAP de Profesionales -->
+        <div
+          id="pro-about-chat"
+          class="proAboutChat w-full max-w-lg mx-auto"
+          aria-label="Conversación de ejemplo en Dr Call"
+        >
+          <!-- Burbuja 0 (emisor) -->
+          <div class="proAboutChatBubble flex justify-end mt-4 lg:mt-0">
+            <img
+              src={burbuja1.src}
+              alt="Buen día! Doc, le hago una consulta..."
+              class="max-w-[85%] sm:max-w-[320px] drop-shadow-lg rounded-2xl"
+              loading="eager"
+            />
+          </div>
+          <!-- Burbuja 1 (receptor) -->
+          <div class="proAboutChatBubble flex justify-start">
+            <img
+              src={burbuja2.src}
+              alt="Hola Valentín, es muy importante que..."
+              class="max-w-[85%] sm:max-w-[320px] drop-shadow-lg rounded-2xl"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    initBlock2Entrances,
+    layoutProAboutChatBubbles,
+    initProAboutChat,
+  } from "../../lib/animations/gsap";
+  initBlock2Entrances();
+  layoutProAboutChatBubbles();
+  initProAboutChat();
+</script>
+
+<style>
+  /* ── Chat stage: mismo patrón que .heroChat ── */
+  .proAboutChat {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    min-height: 200px; /* JS sobreescribe con altura real */
+  }
+
+  /* ── Burbujas absolutas: GSAP anima opacity + y ── */
+  .proAboutChatBubble {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0; /* JS setea top individual */
+    will-change: transform, opacity;
+  }
+
+  /* ── Reduced motion: solo bubble0 visible ── */
+  @media (prefers-reduced-motion: reduce) {
+    .proAboutChatBubble {
+      opacity: 0 !important;
+      transform: none !important;
+    }
+    .proAboutChatBubble:first-child {
+      opacity: 1 !important;
+    }
+  }
+</style>

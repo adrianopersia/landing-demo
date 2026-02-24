@@ -530,6 +530,7 @@ function layoutChatBubbles(
   stageSelector: string,
   bubbleSelector: string,
   desktopBaseOffset = 0,
+  gapOverride?: number
 ) {
   const stage   = document.querySelector<HTMLElement>(stageSelector);
   const bubbles = Array.from(document.querySelectorAll<HTMLElement>(bubbleSelector));
@@ -540,7 +541,7 @@ function layoutChatBubbles(
   const bs: HTMLElement[] = bubbles;
 
   /* GAP mirrors CSS clamp(18px, 3vw, 28px) */
-  const gap = () => Math.min(28, Math.max(18, window.innerWidth * 0.03));
+  const gap = () => gapOverride ?? Math.min(28, Math.max(18, window.innerWidth * 0.03));
 
   function applyLayout() {
     const g    = gap();
@@ -646,6 +647,95 @@ export function initHeroChatSkew() {
 /** About (2 burbujas, 250px scroll) */
 export function initAboutChat() {
   initChatCrossfade(".aboutChat", ".aboutChatBubble", "#home-what-is", 250);
+}
+
+export function initProAboutChat() {
+  initChatCrossfade("#pro-about-chat", ".proAboutChatBubble", "#home-what-is", 250);
+}
+
+export function layoutProAboutChatBubbles() {
+  layoutChatBubbles("#pro-about-chat", ".proAboutChatBubble", 50, 10);
+}
+
+/** Hero Profesionales (2 burbujas, 250px scroll) */
+export function initProHeroChatSkew() {
+  initChatCrossfade("#pro-hero .heroChat", "#pro-hero .heroChatBubble", "#pro-hero", 450);
+}
+
+export function layoutProHeroChatBubbles() {
+  layoutChatBubbles("#pro-hero .heroChat", "#pro-hero .heroChatBubble", 20);
+}
+
+/* ─────────────────────────────────────────────
+   8. Animaciones exclusivas de Profesionales
+   ───────────────────────────────────────────── */
+
+/** Entrantes alternados para las Cards de Beneficios */
+export function initProBeneficiosEntrances() {
+  const cards = gsap.utils.toArray<HTMLElement>(".benef-card");
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    // data-direction = "-1" (izquierda) o "1" (derecha)
+    const dir = parseFloat(card.getAttribute("data-direction") || "-1");
+    
+    gsap.fromTo(
+      card,
+      { opacity: 0, x: 50 * dir },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        }
+      }
+    );
+  });
+}
+
+/** Despliegue en abanico de los mockups de celular */
+export function initProMockupsAnimation() {
+  const container = document.querySelector("#pro-beneficios");
+  const leftMockup = document.querySelector(".pro-mockup:nth-child(1)");
+  const rightMockup = document.querySelector(".pro-mockup:nth-child(2)");
+  const centerMockup = document.querySelector(".pro-mockup-center");
+
+  if (!container || !leftMockup || !rightMockup || !centerMockup) return;
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: centerMockup,
+      start: "top 90%",
+      toggleActions: "play none none reverse",
+    },
+  });
+
+  // El mockup central sube derecho
+  tl.fromTo(
+    centerMockup,
+    { y: 150, opacity: 0 },
+    { y: 32, opacity: 1, duration: 0.8, ease: "back.out(1.2)" },
+    0
+  );
+
+  // Los laterales suben y se abren un poco
+  tl.fromTo(
+    leftMockup,
+    { y: 100, x: 50, opacity: 0, rotation: 5 },
+    { y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.8, ease: "power2.out" },
+    0.2
+  );
+
+  tl.fromTo(
+    rightMockup,
+    { y: 100, x: -50, opacity: 0, rotation: -5 },
+    { y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.8, ease: "power2.out" },
+    0.2
+  );
 }
 
 /* ─────────────────────────────────────────────
