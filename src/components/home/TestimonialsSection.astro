@@ -34,45 +34,57 @@ const testimonials = [
 ---
 
 <section id="home-testimonials" class="relative py-16">
-
   <!-- Título -->
-  <h2 class="text-3xl font-bold text-center mb-10 px-4 text-white" style="font-family: Poppins, sans-serif;">
-    Lo que dicen de nosotros
-  </h2>
+  <div class="text-center mb-10">
+    <h2
+      class="text-3xl font-bold px-4 text-white relative inline-block"
+      style="font-family: Poppins, sans-serif;"
+    >
+      Lo que dicen de nosotros
+      <span
+        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-[#00E0C6] rounded-full"
+      ></span>
+    </h2>
+  </div>
 
-  <!-- Swiper vertical con gradientes de fade -->
-  <div class="testimonials-wrap relative mx-auto w-full max-w-[360px] lg:max-w-[900px] px-4">
+  <!-- Swiper con mask-image nativo en CSS para difuminado perimetral -->
+  <div
+    class="testimonials-wrap relative mx-auto w-full max-w-[360px] lg:max-w-[900px] px-4"
+  >
     <div class="testimonials-swiper swiper">
       <div class="swiper-wrapper">
+        {
+          testimonials.map((t) => (
+            <div class="swiper-slide testimonial-slide">
+              <div class="bg-white rounded-2xl shadow-xl p-6">
+                {/* Comillas decorativas */}
+                <svg
+                  class="w-8 h-8 mb-3 text-[#00E0C6]"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M11 7.05C7.28 7.56 4.5 10.72 4.5 14.5c0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.95-1.4-3.57-3.24-3.93.42-1.6 1.7-2.94 3.24-3.52L11 7.05zM20.5 7.05c-3.72.51-6.5 3.67-6.5 7.45 0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.95-1.4-3.57-3.24-3.93.42-1.6 1.7-2.94 3.24-3.52L20.5 7.05z" />
+                </svg>
 
-      {testimonials.map((t) => (
-        <div class="swiper-slide testimonial-slide">
-          <div class="bg-white rounded-2xl shadow-xl p-6">
+                {/* Testimonio */}
+                <p class="text-gray-700 text-sm leading-relaxed italic mb-4">
+                  "{t.quote}"
+                </p>
 
-            {/* Comillas decorativas */}
-            <svg class="w-8 h-8 mb-3 text-[#00E0C6]" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M11 7.05C7.28 7.56 4.5 10.72 4.5 14.5c0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.95-1.4-3.57-3.24-3.93.42-1.6 1.7-2.94 3.24-3.52L11 7.05zM20.5 7.05c-3.72.51-6.5 3.67-6.5 7.45 0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.95-1.4-3.57-3.24-3.93.42-1.6 1.7-2.94 3.24-3.52L20.5 7.05z" />
-            </svg>
-
-            {/* Testimonio */}
-            <p class="text-gray-700 text-sm leading-relaxed italic mb-4">
-              "{t.quote}"
-            </p>
-
-            {/* Autor */}
-            <div>
-              <p class="font-bold text-sm" style="color: #003C62;">{t.author}</p>
-              <p class="text-xs text-[#00E0C6] font-medium">{t.role}</p>
+                {/* Autor */}
+                <div>
+                  <p class="font-bold text-sm" style="color: #003C62;">
+                    {t.author}
+                  </p>
+                  <p class="text-xs text-[#00E0C6] font-medium">{t.role}</p>
+                </div>
+              </div>
             </div>
-
-          </div>
-        </div>
-      ))}
-
+          ))
+        }
       </div>
     </div>
   </div>
-
 </section>
 
 <script>
@@ -80,55 +92,60 @@ const testimonials = [
   import { Mousewheel, Autoplay } from "swiper/modules";
   import "swiper/css";
 
-  const isDesktop = window.innerWidth >= 1024;
-
   new Swiper(".testimonials-swiper", {
-    direction: isDesktop ? "horizontal" : "vertical",
+    // Configuración Base (Mobile)
+    direction: "vertical",
+    slidesPerView: "auto",
     centeredSlides: true,
-    slidesPerView: isDesktop ? 3 : "auto",
     loop: true,
     grabCursor: true,
     speed: 500,
-    autoplay: isDesktop ? { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
-    mousewheel: isDesktop ? false : {
+    autoplay: false,
+    mousewheel: {
       forceToAxis: true,
       sensitivity: 0.8,
       releaseOnEdges: true,
     },
     modules: [Mousewheel, Autoplay],
+    // Breakpoints (Desktop)
+    breakpoints: {
+      1024: {
+        direction: "horizontal",
+        slidesPerView: 3,
+        autoplay: {
+          delay: 4500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+        mousewheel: false,
+      },
+    },
   });
 </script>
 
 <style>
-  /* Wrapper con gradientes de fade arriba y abajo */
+  /* Wrapper principal */
   .testimonials-wrap {
     position: relative;
   }
 
-  .testimonials-wrap::before,
-  .testimonials-wrap::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 80px;
-    pointer-events: none;
-    z-index: 20;
-  }
-
-  .testimonials-wrap::before {
-    top: 0;
-    background: linear-gradient(to bottom 0%, transparent 100%);
-  }
-
-  .testimonials-wrap::after {
-    bottom: 0;
-    background: linear-gradient(to top, transparent 100%);
-  }
-
-  /* Altura fija requerida para swiper vertical */
+  /* Altura fija requerida en mobile, con máscara vertical */
   .testimonials-swiper {
     height: 500px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 85%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 85%,
+      transparent 100%
+    );
   }
 
   /* Tamaño base de cada slide */
@@ -138,7 +155,10 @@ const testimonials = [
     transform: scale(0.85);
     opacity: 0.35;
     filter: blur(3px);
-    transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+    transition:
+      transform 0.5s ease,
+      opacity 0.5s ease,
+      filter 0.5s ease;
   }
 
   /* Estado ACTIVO */
@@ -161,34 +181,26 @@ const testimonials = [
   @media (min-width: 1024px) {
     .testimonials-swiper {
       height: auto;
+      padding: 20px 0;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 15%,
+        black 85%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 15%,
+        black 85%,
+        transparent 100%
+      );
     }
 
     .testimonial-slide {
       height: auto !important;
       padding: 0 8px;
-    }
-
-    /* Gradientes laterales en desktop */
-    .testimonials-wrap::before,
-    .testimonials-wrap::after {
-      top: 0;
-      
-      height: auto;
-      width: 120px;
-    }
-
-    .testimonials-wrap::before {
-      left: 0;
-      right: auto;
-      
-      background: linear-gradient(to right, transparent 100%);
-    }
-
-    .testimonials-wrap::after {
-      right: 0;
-      left: auto;
-      
-      background: linear-gradient(to left, transparent 100%);
     }
   }
 </style>

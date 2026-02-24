@@ -4,10 +4,7 @@ import slide2 from "../../assets/como funciona/slide-2.png";
 import slide3 from "../../assets/como funciona/slide-3.png";
 ---
 
-<section
-  id="home-how-works"
-  class="relative bg-[#EBEBEB] py-16"
->
+<section id="home-how-works" class="relative bg-[#EBEBEB] py-16">
   <!-- Título -->
   <h2
     class="text-3xl font-bold text-center mb-10 px-4"
@@ -16,21 +13,32 @@ import slide3 from "../../assets/como funciona/slide-3.png";
     ¿Cómo funciona?
   </h2>
 
-  <!-- Carousel: 9 cards = [clone-set] [real-set] [clone-set] -->
+  <!-- Carousel: 7 cards = [clone2, clone3, real1, real2, real3, clone1, clone2] -->
   <div class="howStage">
     <div class="howTrack">
-      <!-- Leading clones (buffer izquierdo) -->
-      <div class="howCard" aria-hidden="true"><img src={slide1.src} alt="" draggable="false" /></div>
-      <div class="howCard" aria-hidden="true"><img src={slide2.src} alt="" draggable="false" /></div>
-      <div class="howCard" aria-hidden="true"><img src={slide3.src} alt="" draggable="false" /></div>
-      <!-- Real slides (index 3, 4, 5) -->
-      <div class="howCard"><img src={slide1.src} alt="Paso 1: Descargá la app" draggable="false" /></div>
-      <div class="howCard"><img src={slide2.src} alt="Paso 2: Registrate" draggable="false" /></div>
-      <div class="howCard"><img src={slide3.src} alt="Paso 3: Usá Dr Call" draggable="false" /></div>
-      <!-- Trailing clones (buffer derecho) -->
-      <div class="howCard" aria-hidden="true"><img src={slide1.src} alt="" draggable="false" /></div>
-      <div class="howCard" aria-hidden="true"><img src={slide2.src} alt="" draggable="false" /></div>
-      <div class="howCard" aria-hidden="true"><img src={slide3.src} alt="" draggable="false" /></div>
+      <div class="howCard" aria-hidden="true">
+        <img src={slide2.src} alt="" draggable="false" />
+      </div>
+      <div class="howCard" aria-hidden="true">
+        <img src={slide3.src} alt="" draggable="false" />
+      </div>
+
+      <div class="howCard">
+        <img src={slide1.src} alt="Paso 1: Descargá la app" draggable="false" />
+      </div>
+      <div class="howCard">
+        <img src={slide2.src} alt="Paso 2: Registrate" draggable="false" />
+      </div>
+      <div class="howCard">
+        <img src={slide3.src} alt="Paso 3: Usá Dr Call" draggable="false" />
+      </div>
+
+      <div class="howCard" aria-hidden="true">
+        <img src={slide1.src} alt="" draggable="false" />
+      </div>
+      <div class="howCard" aria-hidden="true">
+        <img src={slide2.src} alt="" draggable="false" />
+      </div>
     </div>
   </div>
 </section>
@@ -45,21 +53,22 @@ import slide3 from "../../assets/como funciona/slide-3.png";
   .howStage {
     position: relative;
     width: 100%;
-    height: clamp(260px, 50vw, 420px);
     overflow: hidden;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
-    touch-action: pan-y;       /* allow vertical scroll, we handle horizontal */
+    touch-action: pan-y; /* allow vertical scroll, we handle horizontal */
+    padding: 20px 0; /* previene cortes de sombras o filtros cerca del borde superior/inferior */
   }
-  .howStage:active { cursor: grabbing; }
+  .howStage:active {
+    cursor: grabbing;
+  }
 
   /* ── Track: flex row, GSAP translates x ── */
   .howTrack {
     display: flex;
     align-items: center;
-    gap: clamp(12px, 2vw, 24px);
-    height: 100%;
+    gap: clamp(16px, 2vw, 28px);
     will-change: transform;
   }
 
@@ -68,16 +77,20 @@ import slide3 from "../../assets/como funciona/slide-3.png";
     flex: 0 0 auto;
     width: clamp(240px, 72vw, 360px);
     opacity: 0;
+    pointer-events: none;
     filter: blur(6px);
     transform: scale(0.9);
-    transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease;
-    z-index: 0;
+    transition:
+      opacity 0.5s ease,
+      filter 0.5s ease,
+      transform 0.5s ease;
   }
 
   .howCard img {
     width: 100%;
     height: auto;
     display: block;
+    object-fit: contain;
     border-radius: 12px;
     pointer-events: none;
     user-select: none;
@@ -88,6 +101,7 @@ import slide3 from "../../assets/como funciona/slide-3.png";
     opacity: 1;
     filter: blur(0px);
     transform: scale(1);
+    pointer-events: auto;
     z-index: 30;
   }
 
@@ -104,17 +118,14 @@ import slide3 from "../../assets/como funciona/slide-3.png";
     transition: none !important;
   }
 
-  /* ── Desktop: bigger cards + taller stage ── */
+  /* ── Desktop: bigger cards ── */
   @media (min-width: 1024px) {
-    .howStage {
-      height: clamp(420px, 38vw, 640px);
-    }
     .howCard {
       width: clamp(420px, 34vw, 620px);
     }
   }
 
-  /* ── Reduced motion: show only real slide 1 ── */
+  /* ── Reduced motion: show only real slide 1 (index 2) statically ── */
   @media (prefers-reduced-motion: reduce) {
     .howCard {
       opacity: 0 !important;
@@ -122,9 +133,18 @@ import slide3 from "../../assets/como funciona/slide-3.png";
       transform: none !important;
       transition: none !important;
     }
-    /* Real slide 1 = 4th child (index 3) */
-    .howCard:nth-child(4) {
+    .howCard:nth-child(3) {
       opacity: 1 !important;
+    }
+    .howTrack {
+      transform: none !important;
+      justify-content: center;
+    }
+    .howStage {
+      padding: 0;
+    }
+    .howCard:not(:nth-child(3)) {
+      display: none;
     }
   }
 </style>

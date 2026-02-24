@@ -192,37 +192,32 @@ export function initHowCarousel() {
   const track = document.querySelector<HTMLElement>(".howTrack");
   const cards = gsap.utils.toArray<HTMLElement>(".howCard");
 
-  /* Need 5 elements: cloneLast + 3 real + cloneFirst */
-  if (!stage || !track || cards.length < 5) return;
+  /* Need 7 elements: clone2, clone3, real1, real2, real3, clone1, clone2 */
+  if (!stage || !track || cards.length !== 7) return;
 
-  /* ── Reduced motion: show slide 1 (index 1) static ── */
+  /* ── Reduced motion: show slide 1 static ── */
   if (prefersReducedMotion()) {
     cards.forEach((c, i) => {
-      if (i === 1) c.classList.add("is-active");
+      if (i === 2) c.classList.add("is-active");
     });
     return;
   }
 
-  const CLONE_LAST_IDX = cards.length - 1; // 4
-  const REAL_START     = 1;
-
+  const REAL_START = 2; // index 2 is real slide1
+  const REAL_LAST = 4;  // index 4 is real slide3
   let currentIndex = REAL_START;
-  let isAnimating  = false;
-  let autoplayId   = 0;
-
-  /* ── Measure step = cardWidth + gap ── */
-  function getStep(): number {
-    const cardW = cards[REAL_START].getBoundingClientRect().width;
-    const gap   = parseFloat(getComputedStyle(track!).gap) || 0;
-    return cardW + gap;
-  }
+  let isAnimating = false;
+  let autoplayId = 0;
 
   /* ── Compute track x so that cards[index] is centered in the stage ── */
   function getCenterX(index: number): number {
-    const step   = getStep();
-    const stageW = stage!.getBoundingClientRect().width;
-    const cardW  = cards[REAL_START].getBoundingClientRect().width;
-    return -(index * step) + (stageW - cardW) / 2;
+    const card = cards[index];
+    if (!card) return 0;
+    // We use offsetWidth/offsetLeft because they are unaffected by GSAP's scale transforms,
+    // guaranteeing perfectly stable distances.
+    const stageW = stage!.offsetWidth;
+    const cardW = card.offsetWidth;
+    return -card.offsetLeft + (stageW - cardW) / 2;
   }
 
   /* ── Position track (instant or animated) ── */
@@ -242,41 +237,50 @@ export function initHowCarousel() {
     });
   }
 
-  /* ── Apply visual classes (active / side / default-hidden) ── */
+  /* ── Apply visual classes ── */
   function applyClasses(index: number) {
     cards.forEach((card, i) => {
       card.classList.remove("is-active", "is-side");
-      if (i === index)                              card.classList.add("is-active");
-      else if (i === index - 1 || i === index + 1)  card.classList.add("is-side");
+      if (i === index) card.classList.add("is-active");
+      else if (i === index - 1 || i === index + 1) card.classList.add("is-side");
     });
   }
 
-  /* ── Advance one step ── */
-  async function goNext() {
+  /* ── Advance smoothly to target, wrapping securely around clones ── */
+  async function goTarget(next: number) {
     if (isAnimating) return;
     isAnimating = true;
 
-    const next = currentIndex + 1;
-
-    /* Pre-apply classes so side previews transition during the slide */
     applyClasses(next);
-
-    /* Animate track to next card */
     await setTrackX(next, true);
 
-    /* If we landed on the trailing clone → jump instantly to real slide 1 */
-    if (next >= CLONE_LAST_IDX) {
+    if (next === REAL_LAST + 1) {
       stage!.classList.add("no-transition");
       currentIndex = REAL_START;
       gsap.set(track, { x: getCenterX(currentIndex) });
       applyClasses(currentIndex);
-      void stage!.offsetHeight;            /* force reflow */
+      void stage!.offsetHeight;
+      stage!.classList.remove("no-transition");
+    } else if (next === REAL_START - 1) {
+      stage!.classList.add("no-transition");
+      currentIndex = REAL_LAST;
+      gsap.set(track, { x: getCenterX(currentIndex) });
+      applyClasses(currentIndex);
+      void stage!.offsetHeight;
       stage!.classList.remove("no-transition");
     } else {
       currentIndex = next;
     }
 
     isAnimating = false;
+  }
+
+  function goNext() {
+    goTarget(currentIndex + 1);
+  }
+
+  function goPrev() {
+    goTarget(currentIndex - 1);
   }
 
   /* ── Autoplay ── */
@@ -286,10 +290,13 @@ export function initHowCarousel() {
   }
 
   function stopAutoplay() {
-    if (autoplayId) { clearInterval(autoplayId); autoplayId = 0; }
+    if (autoplayId) {
+      clearInterval(autoplayId);
+      autoplayId = 0;
+    }
   }
 
-  /* ── Init: position + classes (no transition) + start autoplay ── */
+  /* ── Init ── */
   stage.classList.add("no-transition");
   setTrackX(currentIndex, false);
   applyClasses(currentIndex);
@@ -298,20 +305,69 @@ export function initHowCarousel() {
 
   startAutoplay();
 
-  /* ── Pause autoplay on hover (desktop) ── */
-  stage.addEventListener("mouseenter", stopAutoplay);
-  stage.addEventListener("mouseleave", startAutoplay);
+  /* ── Drag & Swipe ── */
+  let startX = 0;
+  let isDragging = false;
+  let trackStartX = 0;
 
-  /* ── Pause when tab hidden ── */
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopAutoplay(); else startAutoplay();
+  stage.addEventListener("pointerdown", (e) => {
+    if (isAnimating) return;
+    isDragging = true;
+    startX = e.clientX;
+    trackStartX = getCenterX(currentIndex);
+    stopAutoplay();
+    stage.setPointerCapture(e.pointerId);
   });
 
-  /* ── Resize: recalculate track position ── */
+  stage.addEventListener("pointermove", (e) => {
+    if (!isDragging || isAnimating) return;
+    const diff = e.clientX - startX;
+    gsap.set(track, { x: trackStartX + diff });
+  });
+
+  function handleDragEnd(e: PointerEvent) {
+    if (!isDragging) return;
+    isDragging = false;
+    stage.releasePointerCapture(e.pointerId);
+    startAutoplay();
+
+    if (isAnimating) return;
+
+    const diff = e.clientX - startX;
+    const threshold = 50; // pixels to count as a swipe
+
+    if (diff < -threshold) {
+      goNext();
+    } else if (diff > threshold) {
+      goPrev();
+    } else {
+      setTrackX(currentIndex, true);
+    }
+  }
+
+  stage.addEventListener("pointerup", handleDragEnd);
+  stage.addEventListener("pointercancel", handleDragEnd);
+
+  /* ── Desktop Hover ── */
+  stage.addEventListener("mouseenter", stopAutoplay);
+  stage.addEventListener("mouseleave", () => {
+    if (!isDragging) startAutoplay();
+  });
+
+  /* ── Visibilidad ── */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAutoplay();
+    else if (!isDragging) startAutoplay();
+  });
+
+  /* ── Resize ── */
   let raf = 0;
   window.addEventListener(
     "resize",
-    () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setTrackX(currentIndex, false)); },
+    () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setTrackX(currentIndex, false));
+    },
     { passive: true },
   );
 }

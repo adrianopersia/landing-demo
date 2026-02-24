@@ -5,24 +5,23 @@ import infoBg from "../../assets/info-section/background compartido.png";
 ---
 
 <section class="relative overflow-hidden bg-[#EBEBEB]">
-
   <!-- === Fondo: imagen PNG === -->
   <img
     src={infoBg.src}
     alt=""
-    class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+    class="absolute inset-0 w-full h-full object-cover object-bottom z-0 pointer-events-none"
   />
 
   <!-- Transición gris → transparente para tapar el blanco de la imagen -->
   <div
     class="absolute top-0 left-0 right-0 h-[150px] z-[1] pointer-events-none"
     style="background: linear-gradient(180deg, #EBEBEB 0%, transparent 100%);"
-  ></div>
+  >
+  </div>
 
   <!-- === Contenido === -->
   <div class="relative z-10">
     <FeaturesSection />
     <TestimonialsSection />
   </div>
-
 </section>
