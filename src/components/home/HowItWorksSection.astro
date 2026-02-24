@@ -1,111 +1,130 @@
 ---
-import slideDescarga from "../../assets/hero/nuevo/(Descarga) Con texto.png";
-import slideRegistrate from "../../assets/hero/nuevo/(Registrate) Con texto.png";
-import slideUsa from "../../assets/hero/nuevo/(Usá) Con texto.png";
+import slide1 from "../../assets/como funciona/slide-1.png";
+import slide2 from "../../assets/como funciona/slide-2.png";
+import slide3 from "../../assets/como funciona/slide-3.png";
 ---
 
-<section id="home-how-works" class="relative bg-[#EBEBEB] py-12">
-
+<section
+  id="home-how-works"
+  class="relative bg-[#EBEBEB] py-16"
+>
   <!-- Título -->
-  <h2 class="text-3xl font-bold text-center mb-8 px-4" style="color: #003C62; font-family: Poppins, sans-serif;">
+  <h2
+    class="text-3xl font-bold text-center mb-10 px-4"
+    style="color: #003C62; font-family: Poppins, sans-serif;"
+  >
     ¿Cómo funciona?
   </h2>
 
-  <!-- Embla: contenedor externo recorta los extremos -->
-  <div class="embla overflow-hidden" id="how-carousel">
-    <div class="embla__container flex">
-
-      <div class="embla__slide how-slide">
-        <img src={slideDescarga.src} alt="Paso 1: Descargá" class="w-full h-auto" draggable="false" />
-      </div>
-
-      <div class="embla__slide how-slide">
-        <img src={slideRegistrate.src} alt="Paso 2: Registrate" class="w-full h-auto" draggable="false" />
-      </div>
-
-      <div class="embla__slide how-slide">
-        <img src={slideUsa.src} alt="Paso 3: Usá" class="w-full h-auto" draggable="false" />
-      </div>
-
+  <!-- Carousel: 9 cards = [clone-set] [real-set] [clone-set] -->
+  <div class="howStage">
+    <div class="howTrack">
+      <!-- Leading clones (buffer izquierdo) -->
+      <div class="howCard" aria-hidden="true"><img src={slide1.src} alt="" draggable="false" /></div>
+      <div class="howCard" aria-hidden="true"><img src={slide2.src} alt="" draggable="false" /></div>
+      <div class="howCard" aria-hidden="true"><img src={slide3.src} alt="" draggable="false" /></div>
+      <!-- Real slides (index 3, 4, 5) -->
+      <div class="howCard"><img src={slide1.src} alt="Paso 1: Descargá la app" draggable="false" /></div>
+      <div class="howCard"><img src={slide2.src} alt="Paso 2: Registrate" draggable="false" /></div>
+      <div class="howCard"><img src={slide3.src} alt="Paso 3: Usá Dr Call" draggable="false" /></div>
+      <!-- Trailing clones (buffer derecho) -->
+      <div class="howCard" aria-hidden="true"><img src={slide1.src} alt="" draggable="false" /></div>
+      <div class="howCard" aria-hidden="true"><img src={slide2.src} alt="" draggable="false" /></div>
+      <div class="howCard" aria-hidden="true"><img src={slide3.src} alt="" draggable="false" /></div>
     </div>
   </div>
-
 </section>
 
 <script>
-  import EmblaCarousel from "embla-carousel";
-  import Autoplay from "embla-carousel-autoplay";
-
-  const node = document.getElementById("how-carousel");
-  if (node) {
-    const autoplay = Autoplay({
-      delay: 4500,
-      stopOnMouseEnter: true,
-      stopOnInteraction: false,
-    });
-
-    const embla = EmblaCarousel(node, {
-      loop: true,
-      align: "center",
-      containScroll: false,
-    }, [autoplay]);
-
-    function updateSlides() {
-      const slideNodes = embla.slideNodes();
-      const selected = embla.selectedScrollSnap();
-
-      slideNodes.forEach((slide, i) => {
-        if (i === selected) {
-          slide.classList.add("is-active");
-          slide.classList.remove("is-side");
-        } else {
-          slide.classList.remove("is-active");
-          slide.classList.add("is-side");
-        }
-      });
-    }
-
-    embla.on("select", updateSlides);
-    embla.on("init", updateSlides);
-  }
+  import { initHowCarousel } from "../../lib/animations/gsap";
+  initHowCarousel();
 </script>
 
 <style>
-  .embla {
-    max-width: 100%;
+  /* ── Stage: clips off-screen cards ── */
+  .howStage {
+    position: relative;
+    width: 100%;
+    height: clamp(260px, 50vw, 420px);
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;       /* allow vertical scroll, we handle horizontal */
+  }
+  .howStage:active { cursor: grabbing; }
+
+  /* ── Track: flex row, GSAP translates x ── */
+  .howTrack {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    height: 100%;
+    will-change: transform;
   }
 
-  /* Slide base: lateral / inactivo */
-  .how-slide {
-    flex: 0 0 70%;
-    min-width: 0;
-    padding: 0 8px;
-    transition: transform 0.6s ease, opacity 0.6s ease;
-    transform: scale(0.82);
-    opacity: 0.4;
+  /* ── Cards: default = hidden state ── */
+  .howCard {
+    flex: 0 0 auto;
+    width: clamp(240px, 72vw, 360px);
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.9);
+    transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease;
+    z-index: 0;
   }
 
-  /* Slide activo: centrado, nítido, con zoom */
-  .how-slide.is-active {
-    transform: scale(1);
+  .howCard img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── Active card: fully visible ── */
+  .howCard.is-active {
     opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+    z-index: 30;
+  }
+
+  /* ── Side cards: blurred preview ── */
+  .howCard.is-side {
+    opacity: 0.5;
+    filter: blur(3px);
+    transform: scale(0.95);
     z-index: 10;
   }
 
-  .how-slide img {
-    border-radius: 16px;
+  /* ── Kill transitions during instant clone→real jump ── */
+  .howStage.no-transition .howCard {
+    transition: none !important;
   }
 
-  /* ── Desktop ── */
+  /* ── Desktop: bigger cards + taller stage ── */
   @media (min-width: 1024px) {
-    .embla {
-      max-width: 85%;
-      margin: 0 auto;
+    .howStage {
+      height: clamp(420px, 38vw, 640px);
     }
+    .howCard {
+      width: clamp(420px, 34vw, 620px);
+    }
+  }
 
-    .how-slide {
-      flex: 0 0 45%;
-      padding: 0 12px;
+  /* ── Reduced motion: show only real slide 1 ── */
+  @media (prefers-reduced-motion: reduce) {
+    .howCard {
+      opacity: 0 !important;
+      filter: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    /* Real slide 1 = 4th child (index 3) */
+    .howCard:nth-child(4) {
+      opacity: 1 !important;
     }
   }
 </style>

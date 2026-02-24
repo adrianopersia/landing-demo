@@ -182,49 +182,138 @@ export function initBlock2Entrances() {
 }
 
 /* ─────────────────────────────────────────────
-   3. How it works – Static composition with overlapping elements
-   Selector: #home-how-works  [data-entrance="left|right|up"]
+   3. How it works – Infinite autoplay carousel
+   Structure: .howStage > .howTrack > .howCard × 5
+   (clone-last, slide1, slide2, slide3, clone-first)
    ───────────────────────────────────────────── */
-export function initHowItWorksStatic() {
-  const section = document.querySelector<HTMLElement>("#home-how-works");
-  if (!section) return;
 
-  const items = section.querySelectorAll<HTMLElement>("[data-entrance]");
-  if (!items.length) return;
+export function initHowCarousel() {
+  const stage = document.querySelector<HTMLElement>(".howStage");
+  const track = document.querySelector<HTMLElement>(".howTrack");
+  const cards = gsap.utils.toArray<HTMLElement>(".howCard");
 
-  /* ── Accesibilidad: sin movimiento ── */
+  /* Need 5 elements: cloneLast + 3 real + cloneFirst */
+  if (!stage || !track || cards.length < 5) return;
+
+  /* ── Reduced motion: show slide 1 (index 1) static ── */
   if (prefersReducedMotion()) {
-    items.forEach((el) => gsap.set(el, { opacity: 1, x: 0, y: 0 }));
+    cards.forEach((c, i) => {
+      if (i === 1) c.classList.add("is-active");
+    });
     return;
   }
 
-  /* ── Entradas desde direcciones ── */
-  const dirMap: Record<string, { x: number; y: number }> = {
-    left: { x: -40, y: 0 },
-    right: { x: 40, y: 0 },
-    up: { x: 0, y: 40 },
-  };
+  const CLONE_LAST_IDX = cards.length - 1; // 4
+  const REAL_START     = 1;
 
-  items.forEach((el, i) => {
-    const dir = el.dataset.entrance ?? "up";
-    const offset = dirMap[dir] ?? dirMap.up;
+  let currentIndex = REAL_START;
+  let isAnimating  = false;
+  let autoplayId   = 0;
 
-    gsap.set(el, { opacity: 0, ...offset });
+  /* ── Measure step = cardWidth + gap ── */
+  function getStep(): number {
+    const cardW = cards[REAL_START].getBoundingClientRect().width;
+    const gap   = parseFloat(getComputedStyle(track!).gap) || 0;
+    return cardW + gap;
+  }
 
-    gsap.to(el, {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      duration: 0.8,
-      delay: i * 0.15,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: section,
-        start: "top 70%",
-        toggleActions: "play none none none",
-      },
+  /* ── Compute track x so that cards[index] is centered in the stage ── */
+  function getCenterX(index: number): number {
+    const step   = getStep();
+    const stageW = stage!.getBoundingClientRect().width;
+    const cardW  = cards[REAL_START].getBoundingClientRect().width;
+    return -(index * step) + (stageW - cardW) / 2;
+  }
+
+  /* ── Position track (instant or animated) ── */
+  function setTrackX(index: number, animate: boolean): Promise<void> {
+    const x = getCenterX(index);
+    if (!animate) {
+      gsap.set(track, { x });
+      return Promise.resolve();
+    }
+    return new Promise<void>((resolve) => {
+      gsap.to(track, {
+        x,
+        duration: 0.85,
+        ease: "power3.inOut",
+        onComplete: resolve,
+      });
     });
+  }
+
+  /* ── Apply visual classes (active / side / default-hidden) ── */
+  function applyClasses(index: number) {
+    cards.forEach((card, i) => {
+      card.classList.remove("is-active", "is-side");
+      if (i === index)                              card.classList.add("is-active");
+      else if (i === index - 1 || i === index + 1)  card.classList.add("is-side");
+    });
+  }
+
+  /* ── Advance one step ── */
+  async function goNext() {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const next = currentIndex + 1;
+
+    /* Pre-apply classes so side previews transition during the slide */
+    applyClasses(next);
+
+    /* Animate track to next card */
+    await setTrackX(next, true);
+
+    /* If we landed on the trailing clone → jump instantly to real slide 1 */
+    if (next >= CLONE_LAST_IDX) {
+      stage!.classList.add("no-transition");
+      currentIndex = REAL_START;
+      gsap.set(track, { x: getCenterX(currentIndex) });
+      applyClasses(currentIndex);
+      void stage!.offsetHeight;            /* force reflow */
+      stage!.classList.remove("no-transition");
+    } else {
+      currentIndex = next;
+    }
+
+    isAnimating = false;
+  }
+
+  /* ── Autoplay ── */
+  function startAutoplay() {
+    stopAutoplay();
+    autoplayId = window.setInterval(goNext, 3000);
+  }
+
+  function stopAutoplay() {
+    if (autoplayId) { clearInterval(autoplayId); autoplayId = 0; }
+  }
+
+  /* ── Init: position + classes (no transition) + start autoplay ── */
+  stage.classList.add("no-transition");
+  setTrackX(currentIndex, false);
+  applyClasses(currentIndex);
+  void stage.offsetHeight;
+  stage.classList.remove("no-transition");
+
+  startAutoplay();
+
+  /* ── Pause autoplay on hover (desktop) ── */
+  stage.addEventListener("mouseenter", stopAutoplay);
+  stage.addEventListener("mouseleave", startAutoplay);
+
+  /* ── Pause when tab hidden ── */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAutoplay(); else startAutoplay();
   });
+
+  /* ── Resize: recalculate track position ── */
+  let raf = 0;
+  window.addEventListener(
+    "resize",
+    () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setTrackX(currentIndex, false)); },
+    { passive: true },
+  );
 }
 
 /* ─────────────────────────────────────────────
