@@ -1,0 +1,33 @@
+---
+import backgroundCompartido from "../../assets/patients/Fondo 2 (1080 x 1920).png";
+import BeneficiosSection from "./BeneficiosSection.astro";
+import TestimoniosSection from "../home/TestimonialsSection.astro";
+---
+
+<div class="relative w-full overflow-hidden bg-[#EBEBEB]">
+  <!-- BACKGROUND COMPARTIDO -->
+  <div class="absolute inset-0 z-0">
+    <!-- Transición gris → transparente para tapar el blanco de la imagen superior -->
+    <div
+      class="absolute top-0 left-0 right-0 h-[250px] lg:h-[300px] z-1 pointer-events-none"
+      style="background: linear-gradient(180deg, #EBEBEB 0%, rgba(235, 235, 235, 0.5) 50%, transparent 100%);"
+    >
+    </div>
+    <img
+      src={backgroundCompartido.src}
+      alt="Fondo onda celeste Dr Call"
+      aria-hidden="true"
+      class="w-full h-full object-cover object-[center_25%] lg:object-[center_45%]"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- COMPONENTES APILADOS SOBRE EL FONDO -->
+  <div class="relative z-10">
+    <!-- Componente de Beneficios de Pacientes -->
+    <BeneficiosSection />
+
+    <!-- Testimonios compartidos de Home (pueden requerir props en el futuro si diferencian) -->
+    <TestimoniosSection />
+  </div>
+</div>

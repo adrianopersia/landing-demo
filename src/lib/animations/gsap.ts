@@ -667,6 +667,77 @@ export function layoutProHeroChatBubbles() {
 }
 
 /* ─────────────────────────────────────────────
+   8. Animaciones exclusivas de Pacientes
+   ───────────────────────────────────────────── */
+
+export function initPacAboutChat() {
+  initChatCrossfade("#pac-about-chat", ".pacAboutChatBubble", "#pac-what-is", 250);
+}
+
+export function layoutPacAboutChatBubbles() {
+  layoutChatBubbles("#pac-about-chat", ".pacAboutChatBubble", 50, 10);
+}
+
+/** Hero Pacientes (2 burbujas, 250px scroll) */
+export function initPacHeroChatSkew() {
+  initChatCrossfade("#pac-hero .pacHeroChat", "#pac-hero .pacHeroChatBubble", "#pac-hero", 450);
+}
+
+export function layoutPacHeroChatBubbles() {
+  layoutChatBubbles("#pac-hero .pacHeroChat", "#pac-hero .pacHeroChatBubble", 20);
+}
+
+/** Entrantes alternados para las Cards de Beneficios en Pacientes */
+export function initPacBeneficiosEntrances() {
+  const cards = gsap.utils.toArray<HTMLElement>(".pac-benef-card");
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    const dir = parseFloat(card.getAttribute("data-direction") || "-1");
+    
+    gsap.fromTo(
+      card,
+      { opacity: 0, x: 50 * dir },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        }
+      }
+    );
+  });
+}
+
+/** Animación simple de entrada para el celular izquierdo en Beneficios pac */
+export function initPacMockupsAnimation() {
+  const container = document.querySelector("#pac-beneficios");
+  const mainMockup = document.querySelector(".pac-mockup-principal");
+
+  if (!container || !mainMockup) return;
+
+  gsap.fromTo(
+    mainMockup,
+    { y: 100, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: container,
+        start: "top 75%",
+        toggleActions: "play none none reverse",
+      },
+    }
+  );
+}
+
+/* ─────────────────────────────────────────────
    8. Animaciones exclusivas de Profesionales
    ───────────────────────────────────────────── */
 

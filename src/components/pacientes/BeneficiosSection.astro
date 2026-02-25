@@ -1,0 +1,109 @@
+---
+import benef1 from "../../assets/patients/Benef 1 (Con texto).png";
+import benef2 from "../../assets/patients/Benef 2 (Con texto).png";
+import benef3 from "../../assets/patients/Benef 3 (Con texto).png";
+
+import mockupBeneficios from "../../assets/patients/Mockup beneficios.png";
+---
+
+<section
+  id="pac-beneficios"
+  class="relative py-20 lg:py-28 overflow-hidden z-10 w-full"
+>
+  <div class="mx-auto w-full max-w-screen-xl px-4 flex flex-col items-center">
+    <!-- CONTENEDOR FLEX: Apilado inverso en mobile, Lado a lado en Desktop -->
+    <div
+      class="flex flex-col-reverse lg:flex-row lg:items-center w-full lg:gap-16"
+    >
+      <!-- CELULAR GRANDE (Columna Izquierda en Desktop, Abajo en Mobile) -->
+      <div
+        class="relative w-full lg:w-[45%] max-w-[260px] sm:max-w-[300px] lg:max-w-[340px] xl:max-w-[380px] mx-auto mt-16 lg:mt-0 flex justify-center items-center pointer-events-none z-20 lg:translate-y-[10%]"
+      >
+        <img
+          src={mockupBeneficios.src}
+          alt="Mockup beneficios Dr Call"
+          class="pac-mockup-principal w-full object-contain drop-shadow-2xl"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- CARDS DE BENEFICIOS (Columna Derecha en Desktop) -->
+      <!-- Usa lg:w-[55%] para ocupar el resto del espacio. A mano agregamos un padding-left o usamos justify para simular escalera si se requiere -->
+      <div
+        class="flex flex-col gap-6 w-full lg:w-[55%] max-w-xl mx-auto lg:mx-0 z-10"
+      >
+        <!-- TÍTULO DE LA SECCIÓN (Alineado a la derecha junto a las cards) -->
+        <h2
+          class="text-4xl lg:text-5xl font-bold text-white mb-6 text-left"
+          style="font-family: Poppins, sans-serif;"
+        >
+          Beneficios
+        </h2>
+
+        <!-- Card 1: Entra por derecha -->
+        <div
+          class="pac-benef-card will-change-transform opacity-0 lg:ml-0"
+          data-direction="1"
+        >
+          <img
+            src={benef1.src}
+            alt="Consultas virtuales"
+            class="w-full sm:w-[85%] md:w-[75%] lg:w-[90%] xl:w-[80%] drop-shadow-md rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Card 2: Entra por derecha, con un poco de margen izquierdo en desktop (escalera invertida o recta, según diseño) -->
+        <!-- Observando el diseño, están alineadas a la izquierda, así que no agregamos margen en escalera, sólo mostramos las cartas. -->
+        <div
+          class="pac-benef-card will-change-transform opacity-0"
+          data-direction="1"
+        >
+          <img
+            src={benef2.src}
+            alt="Más tiempo para vos"
+            class="w-full sm:w-[85%] md:w-[75%] lg:w-[90%] xl:w-[80%] drop-shadow-md rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Card 3: Entra por derecha -->
+        <div
+          class="pac-benef-card will-change-transform opacity-0"
+          data-direction="1"
+        >
+          <!-- Falta el asset Benef 3 en este bloque, el user subió dos veces el Benef2, así que usamos el fallback que implementamos. -->
+          <img
+            src={benef3.src}
+            alt="Atención segura"
+            class="w-full sm:w-[85%] md:w-[75%] lg:w-[90%] xl:w-[80%] drop-shadow-md rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    initPacBeneficiosEntrances,
+    initPacMockupsAnimation,
+  } from "../../lib/animations/gsap";
+  initPacBeneficiosEntrances();
+  initPacMockupsAnimation();
+</script>
+
+<style>
+  #pac-beneficios {
+    contain: paint;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pac-benef-card,
+    .pac-mockup-principal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
