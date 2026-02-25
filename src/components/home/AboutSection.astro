@@ -1,37 +1,50 @@
 ---
-import logoDrCall     from "../../assets/que es/logo drcall que es.png";
+import logoDrCall from "../../assets/que es/logo drcall que es.png";
 import telefonoGrande from "../../assets/hero/nuevo/Clip path group (1).png";
-import burbuja1       from "../../assets/hero/nuevo/Segundo chat 1.png";
-import burbuja2       from "../../assets/hero/nuevo/Segundo chat 2.png";
+import burbuja1 from "../../assets/hero/nuevo/Segundo chat 1.png";
+import burbuja2 from "../../assets/hero/nuevo/Segundo chat 2.png";
 ---
 
 <section id="home-what-is" class="relative lg:py-28 bg-[#EBEBEB] pt-10">
   <div class="mx-auto w-full max-w-screen-xl px-4">
-
     <!-- Encabezado -->
     <div class="text-left mb-16 lg:mb-20">
-      <h2 class="text-3xl lg:text-4xl font-bold mb-6" style="color: #003C62; font-family: Poppins, sans-serif;">
+      <h2
+        class="text-3xl lg:text-4xl font-bold mb-6"
+        style="color: #003C62; font-family: Poppins, sans-serif;"
+      >
         ¿Qué es Dr.Call?
       </h2>
-      <p class="text-2xl lg:text-2xl mb-6" style="color: #003C62; font-family: Poppins, sans-serif;">
-        El chat que transforma la <strong class="font-bold">comunicación en salud</strong>
+      <p
+        class="text-2xl lg:text-2xl mb-6"
+        style="color: #003C62; font-family: Poppins, sans-serif;"
+      >
+        El chat que transforma la <strong class="font-bold"
+          >comunicación en salud</strong
+        >
       </p>
-      <p class="text-base lg:text-lg leading-relaxed" style="color: #003C62; font-family: Poppins, sans-serif;">
-        Crea un entorno digital <strong class="font-bold">seguro y organizado</strong> que reemplaza
-        el WhatsApp personal y unifica la <strong class="font-bold">comunicación entre
-        profesionales y pacientes, brindándole claridad y trazabilidad.</strong>
+      <p
+        class="text-base lg:text-lg leading-relaxed"
+        style="color: #003C62; font-family: Poppins, sans-serif;"
+      >
+        Crea un entorno digital <strong class="font-bold"
+          >seguro y organizado</strong
+        > que reemplaza el WhatsApp personal y unifica la <strong
+          class="font-bold"
+          >comunicación entre profesionales y pacientes, brindándole claridad y
+          trazabilidad.</strong
+        >
       </p>
     </div>
 
     <!-- Layout: mobile apilado / desktop lado a lado -->
     <div class="lg:flex lg:gap-12">
-
       <!-- ── MOSAICO (izquierda en desktop) ── -->
-      <div class="lg:w-1/2 relative mx-auto w-full max-w-[360px] px-4 lg:max-w-none lg:px-0">
-
+      <div
+        class="lg:w-1/2 relative mx-auto w-full max-w-[360px] px-4 lg:max-w-none lg:px-0"
+      >
         <!-- Grid superior: Cards A y B (cuadradas) -->
         <div class="grid grid-cols-2 gap-4">
-
           <!-- Card A: El consultorio en tu celular (azul oscuro) -->
           <div
             data-entrance="left"
@@ -65,9 +78,12 @@ import burbuja2       from "../../assets/hero/nuevo/Segundo chat 2.png";
           <img
             src={telefonoGrande.src}
             alt="Teléfono mostrando Dr Call"
-            class="pointer-events-none absolute bottom-0 w-[350px] object-contain drop-shadow-xl rounded-bl-2xl z-30"
+            class="pointer-events-none absolute bottom-0 w-[550px] object-contain drop-shadow-xl rounded-bl-2xl z-30"
           />
-          <div class="absolute right-5 bottom-5 w-[100px] text-left font-bold leading-tight" style="color: #003C62; font-family: Poppins, sans-serif;">
+          <div
+            class="absolute right-5 bottom-5 w-[100px] text-left font-bold leading-tight"
+            style="color: #003C62; font-family: Poppins, sans-serif;"
+          >
             <div>Seguro.</div>
             <div>Profesional.</div>
             <div>Ordenado.</div>
@@ -101,14 +117,16 @@ import burbuja2       from "../../assets/hero/nuevo/Segundo chat 2.png";
           </div>
         </div>
       </div>
-
     </div>
   </div>
-
 </section>
 
 <script>
-  import { initBlock2Entrances, layoutAboutChatBubbles, initAboutChat } from "../../lib/animations/gsap";
+  import {
+    initBlock2Entrances,
+    layoutAboutChatBubbles,
+    initAboutChat,
+  } from "../../lib/animations/gsap";
   initBlock2Entrances();
   layoutAboutChatBubbles();
   initAboutChat();
@@ -134,7 +152,12 @@ import burbuja2       from "../../assets/hero/nuevo/Segundo chat 2.png";
 
   /* ── Reduced motion: solo bubble0 visible ── */
   @media (prefers-reduced-motion: reduce) {
-    .aboutChatBubble             { opacity: 0 !important; transform: none !important; }
-    .aboutChatBubble:first-child { opacity: 1 !important; }
+    .aboutChatBubble {
+      opacity: 0 !important;
+      transform: none !important;
+    }
+    .aboutChatBubble:first-child {
+      opacity: 1 !important;
+    }
   }
 </style>
